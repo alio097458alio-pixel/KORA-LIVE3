@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم | كورة بلس</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">⚽ كورة بلس <span>ADMIN</span></div>
+    <nav><a href="index.html">العودة للموقع</a></nav>
+  </header>
+
+  <main class="container">
+    <!-- تسجيل الدخول -->
+    <section id="loginSection" class="section">
+      <h2>🔐 تسجيل دخول الأدمن</h2>
+      <div class="form">
+        <input id="email" type="email" placeholder="الإيميل" />
+        <input id="password" type="password" placeholder="كلمة المرور" />
+        <button id="loginBtn">دخول</button>
+        <p id="loginMsg"></p>
+      </div>
+    </section>
+
+    <!-- إدارة المباريات -->
+    <section id="adminPanel" class="section hidden">
+      <h2>➕ إضافة / تعديل مباراة</h2>
+      <div class="form grid2">
+        <input id="matchId" placeholder="ID المباراة (اتركه فارغ لإضافة جديدة)" />
+        <input id="homeTeam" placeholder="الفريق الأول" />
+        <input id="awayTeam" placeholder="الفريق الثاني" />
+        <input id="homeLogo" placeholder="لوجو الفريق الأول (URL)" />
+        <input id="awayLogo" placeholder="لوجو الفريق الثاني (URL)" />
+        <input id="homeScore" type="number" placeholder="أهداف الأول" value="0" />
+        <input id="awayScore" type="number" placeholder="أهداف الثاني" value="0" />
+        <input id="minute" placeholder="الدقيقة (45+2)" />
+        <select id="status">
+          <option value="live">🔴 مباشر</option>
+          <option value="upcoming">📅 قادمة</option>
+          <option value="finished">✅ منتهية</option>
+        </select>
+        <input id="league" placeholder="الدوري" />
+        <input id="date" placeholder="التاريخ (2026-12-16 21:00)" />
+        <input id="streamUrl" placeholder="رابط البث المباشر" class="span2" />
+        <button id="saveBtn" class="span2">💾 حفظ المباراة</button>
+      </div>
+
+      <h2>📋 المباريات الحالية</h2>
+      <div id="adminMatches" class="admin-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
