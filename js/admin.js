@@ -8,10 +8,9 @@ import {
   ref, onValue, set, remove, push, update, get
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
-/* ====== ثوابت ====== */
-const ADMIN_PHONE = "01152800730";     // ← رقمك
-const EMAIL_SUFFIX = "@koraplus.app";  // إيميل داخلي مشتق من الرقم
-
+const ADMIN_PHONE = "01152800730";     // ← رقمك (هو نفسه كلمة السر)
+const EMAIL_SUFFIX = "@koraplus.app";
+const ADMIN_PASSWORD = "01152800730";  // ← كلمة السر = رقم التليفون
 /* ====== عناصر الصفحة ====== */
 const loginScreen = document.getElementById("loginScreen");
 const dashboard   = document.getElementById("dashboard");
