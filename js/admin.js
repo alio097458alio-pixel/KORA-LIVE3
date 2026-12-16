@@ -1,17 +1,12 @@
-// js/admin.js  — النسخة المصححة
-import { auth, db } from "./firebase-config.js";
-import {
-  signInAnonymously,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+// js/admin.js — النسخة النهائية (بدون Firebase Auth)
+import { db } from "./firebase-config.js";
 import {
   ref, onValue, set, remove, push
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
 /* ====== ثوابت ====== */
-const ADMIN_PHONE    = "01152800730";   // رقمك
-const ADMIN_PASSWORD = "01152800730";   // كلمة السر = نفس الرقم
+const ADMIN_PHONE    = "01152800730";
+const ADMIN_PASSWORD = "01152800730";
 
 /* ====== عناصر الصفحة ====== */
 const loginScreen = document.getElementById("loginScreen");
@@ -21,12 +16,13 @@ const loginBtn    = document.getElementById("loginBtn");
 
 /* ====== دالة الرسائل ====== */
 function setMsg(text, cls = "") {
+  if (!loginMsg) return;
   loginMsg.textContent = text;
   loginMsg.className = "msg " + cls;
 }
 
-/* ====== تسجيل الدخول (مرة واحدة فقط) ====== */
-loginBtn.addEventListener("click", async () => {
+/* ====== تسجيل الدخول (محلي بالكامل) ====== */
+loginBtn.addEventListener("click", () => {
   const phone = document.getElementById("phone").value.trim();
   const pass  = document.getElementById("password").value.trim();
 
@@ -40,26 +36,20 @@ loginBtn.addEventListener("click", async () => {
     return;
   }
 
-  try {
-    setMsg("⏳ جاري الدخول...", "");
-    await signInAnonymously(auth);
-    setMsg("✅ تم الدخول بنجاح", "success");
-  } catch (e) {
-    setMsg("❌ " + (e.message || "تعذّر الدخول"), "error");
-  }
+  // حفظ حالة الدخول في المتصفح
+  localStorage.setItem("kora_admin", "1");
+
+  loginScreen.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  initDashboard();
 });
 
-/* ====== مراقبة الحالة ====== */
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    loginScreen.classList.add("hidden");
-    dashboard.classList.remove("hidden");
-    initDashboard();
-  } else {
-    loginScreen.classList.remove("hidden");
-    dashboard.classList.add("hidden");
-  }
-});
+/* ====== تحقق تلقائي عند فتح الصفحة ====== */
+if (localStorage.getItem("kora_admin") === "1") {
+  loginScreen.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  initDashboard();
+}
 
 /* ====== التبويبات ====== */
 document.querySelectorAll(".nav-item").forEach(item => {
@@ -76,7 +66,10 @@ document.querySelectorAll(".nav-item").forEach(item => {
 });
 
 /* ====== خروج ====== */
-document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem("kora_admin");
+  location.reload();
+});
 
 /* ====== بيانات المباريات ====== */
 let allMatches = {};
@@ -89,7 +82,6 @@ function initDashboard() {
   });
 }
 
-/* ====== الإحصائيات ====== */
 function updateStats() {
   const arr = Object.values(allMatches);
   document.getElementById("statTotal").textContent    = arr.length;
@@ -98,7 +90,6 @@ function updateStats() {
   document.getElementById("statFinished").textContent = arr.filter(m => m.status === "finished").length;
 }
 
-/* ====== قائمة المباريات ====== */
 function renderList() {
   const list = document.getElementById("matchesList");
   const entries = Object.entries(allMatches);
