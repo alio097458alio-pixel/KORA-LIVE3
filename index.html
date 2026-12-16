@@ -332,6 +332,178 @@ form input,form select{width:100%}
   .acts{flex-direction:column}
   .acts button{width:100%}
 }
+
+
+
+/* =====================================
+   KORA PLUS LIVE - PREMIUM LOGO DESIGN
+===================================== */
+
+/* الهيدر */
+header {
+  min-height: 88px;
+  padding: 12px max(16px, calc(50% - 490px));
+  background:
+    radial-gradient(circle at 15% 50%, rgba(255,201,60,.15), transparent 35%),
+    linear-gradient(135deg,#032d19,#087c40,#064321);
+  border-bottom: 3px solid #ffc93c;
+}
+
+/* الشعار الرئيسي */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+.brand img {
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 3px solid #ffc93c;
+  background: #fff;
+  box-shadow:
+    0 0 0 5px rgba(255,201,60,.13),
+    0 0 22px rgba(255,201,60,.4),
+    0 8px 20px rgba(0,0,0,.35);
+  transition: .4s ease;
+  animation: logoGlow 3s infinite ease-in-out;
+}
+
+.brand img:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.brand span {
+  color: #fff;
+  text-shadow: 0 3px 10px #0005;
+}
+
+.brand b {
+  color: #ffc93c;
+}
+
+@keyframes logoGlow {
+  0%,100% {
+    box-shadow: 0 0 0 5px #ffc93c20,0 0 15px #ffc93c55;
+  }
+  50% {
+    box-shadow: 0 0 0 8px #ffc93c18,0 0 30px #ffc93c99;
+  }
+}
+
+/* تحسين منطقة المباراة الرئيسية */
+#hero {
+  border: 1px solid rgba(255,201,60,.45);
+  border-radius: 28px;
+  padding: 35px 20px;
+  background:
+    radial-gradient(circle at 50% 10%,#1cb96855,transparent 55%),
+    linear-gradient(145deg,#032d19,#087c40,#032d19);
+  box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+/* الشعار الكبير */
+.hero-logo {
+  width: 125px;
+  height: 125px;
+  border-radius: 28px;
+  object-fit: cover;
+  border: 4px solid #ffc93c;
+  padding: 3px;
+  background: white;
+  box-shadow:
+    0 0 0 8px rgba(255,201,60,.13),
+    0 0 35px rgba(255,201,60,.5),
+    0 15px 30px rgba(0,0,0,.35);
+  animation: heroLogo 3s ease-in-out infinite;
+}
+
+@keyframes heroLogo {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.04); }
+}
+
+/* بطاقات المباريات */
+.row {
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(5,74,39,.09);
+  transition: .3s ease;
+}
+
+.row:hover {
+  transform: translateY(-5px);
+  border-color: #ffc93c;
+  box-shadow: 0 12px 30px rgba(5,74,39,.17);
+}
+
+/* شعارات الفرق */
+.badge {
+  width: 64px;
+  height: 64px;
+  border: 3px solid #ffc93c;
+  box-shadow: 0 0 18px rgba(10,122,64,.25);
+}
+
+/* زر مشاهدة المباراة */
+#hero button,
+.acts .main {
+  background: linear-gradient(135deg,#ffd95c,#ffae00);
+  color: #18351f;
+  border-radius: 50px;
+  font-weight: 900;
+  box-shadow: 0 5px 20px #ffc93c44;
+}
+
+/* الهيدر على الموبايل */
+@media(max-width:640px) {
+  header {
+    min-height: 74px;
+    padding: 9px 12px;
+  }
+
+  .brand {
+    font-size: 1.12rem;
+    gap: 10px;
+  }
+
+  .brand img {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+  }
+
+  .hero-logo {
+    width: 95px;
+    height: 95px;
+    border-radius: 23px;
+  }
+
+  #hero {
+    padding: 25px 12px;
+    border-radius: 20px;
+  }
+
+  .badge {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .brand img,.hero-logo {
+    animation: none;
+  }
+}
+
+
+  
 </style>
 </head>
 <body>
