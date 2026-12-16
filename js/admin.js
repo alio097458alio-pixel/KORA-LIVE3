@@ -1,12 +1,12 @@
-// js/admin.js — النسخة النهائية (بدون Firebase Auth)
+// js/admin.js — النسخة النهائية (دخول تلقائي)
 import { db } from "./firebase-config.js";
 import {
   ref, onValue, set, remove, push
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
 /* ====== ثوابت ====== */
-const ADMIN_PHONE    = "01152800730";
-const ADMIN_PASSWORD = "01152800730";
+const ADMIN_USER     = "admin";
+const ADMIN_PASSWORD = "admin";
 
 /* ====== عناصر الصفحة ====== */
 const loginScreen = document.getElementById("loginScreen");
@@ -21,35 +21,15 @@ function setMsg(text, cls = "") {
   loginMsg.className = "msg " + cls;
 }
 
-/* ====== تسجيل الدخول (محلي بالكامل) ====== */
-loginBtn.addEventListener("click", () => {
-  const phone = document.getElementById("phone").value.trim();
-  const pass  = document.getElementById("password").value.trim();
+/* ====== دخول تلقائي — من غير ما يسأل ====== */
+loginScreen.classList.add("hidden");
+dashboard.classList.remove("hidden");
+initDashboard();
 
-  if (!phone || !pass) {
-    setMsg("⚠️ املأ البيانات كاملة", "error");
-    return;
-  }
-
-  if (phone !== ADMIN_PHONE || pass !== ADMIN_PASSWORD) {
-    setMsg("⛔ البيانات غير صحيحة", "error");
-    return;
-  }
-
-  // حفظ حالة الدخول في المتصفح
-  localStorage.setItem("kora_admin", "1");
-
-  loginScreen.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-  initDashboard();
+/* ====== لو حبيت تسجّل خروج وتدخل تاني ====== */
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  location.reload();
 });
-
-/* ====== تحقق تلقائي عند فتح الصفحة ====== */
-if (localStorage.getItem("kora_admin") === "1") {
-  loginScreen.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-  initDashboard();
-}
 
 /* ====== التبويبات ====== */
 document.querySelectorAll(".nav-item").forEach(item => {
@@ -63,12 +43,6 @@ document.querySelectorAll(".nav-item").forEach(item => {
     document.getElementById("pageTitle").textContent =
       tab === "matches" ? "📋 إدارة المباريات" : "➕ إضافة مباراة";
   });
-});
-
-/* ====== خروج ====== */
-document.getElementById("logoutBtn").addEventListener("click", () => {
-  localStorage.removeItem("kora_admin");
-  location.reload();
 });
 
 /* ====== بيانات المباريات ====== */
