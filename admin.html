@@ -39,6 +39,22 @@ form{display:grid;gap:10px;margin-bottom:14px}
 #stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
 #stats div{text-align:center;padding:8px}
 #stats b{display:block;font-size:1.6rem;color:var(--pitch)}
+
+/* ===== شعارات الفرق (صور) ===== */
+.badge-img{
+  display:inline-block;
+  width:54px;height:54px;
+  margin:0 auto 6px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--gold);
+  background:#fff;
+  box-shadow:0 3px 10px rgba(10,122,64,.25);
+  transition:transform .3s;
+}
+.badge-img:hover{transform:scale(1.08) rotate(-3deg)}
+@media(max-width:640px){.badge-img{width:46px;height:46px}}
+
 [hidden]{display:none!important}
 </style>
 </head>
@@ -53,7 +69,6 @@ form{display:grid;gap:10px;margin-bottom:14px}
   <input name="email" type="text" placeholder="اسم المستخدم" required>
   <input name="pass" type="password" placeholder="كلمة السر" required>
   <button class="main" value="in">دخول</button>
-  
 </form>
 
 <div id="stats" hidden></div>
@@ -118,7 +133,10 @@ function form(v = {}, id = null) {
   f.innerHTML = tab === "matches" ?
       inp("home","الفريق الأول") + inp("away","الفريق الثاني") + inp("league","البطولة") +
       inp("time","الموعد",'type="datetime-local" required') + inp("score","النتيجة مثل 2 - 1","") +
-      `<select name="status">${Object.entries(STATUS).map(([k,t]) => `<option value="${k}" ${v.status===k?"selected":""}>${t}</option>`).join("")}</select>` + url
+      `<select name="status">${Object.entries(STATUS).map(([k,t]) => `<option value="${k}" ${v.status===k?"selected":""}>${t}</option>`).join("")}</select>` +
+      inp("homeLogo","رابط شعار الفريق الأول (اختياري)",'type="url" pattern="https://.*"') +
+      inp("awayLogo","رابط شعار الفريق الثاني (اختياري)",'type="url" pattern="https://.*"') +
+      url
     : tab === "channels" ? inp("name","اسم القناة") + url
     : inp("news","نص الإعلان (اتركه فارغًا لإخفائه)","");
   f.innerHTML += `<button class="main">${id ? "حفظ التعديل" : "نشر"}</button>` + (id ? '<button type="button" data-cancel>إلغاء</button>' : "");
@@ -142,6 +160,13 @@ function render() {
   $("#stats").hidden = !admin;
   $("#stats").innerHTML = [["المباريات",m.length],["مباشر",m.filter(x=>x.status==="live").length],["القنوات",Object.keys(data.channels).length],["المستخدمين",Object.keys(data.users).length]]
     .map(([t,n]) => `<div class="row"><b>${n}</b>${t}</div>`).join("");
+
+  // ★ دالة عرض الشعار (صورة أو حرف)
+  const logo = (name, url) =>
+    url && url.trim()
+      ? `<img class="badge-img" src="${esc(url)}" alt="${esc(name)}" onerror="this.outerHTML='<i class=&quot;badge&quot;>${esc([...String(name||'')][0])}</i>'">`
+      : `<i class="badge">${esc([...String(name||'')][0])}</i>`;
+
   const acts = id => `<div class="acts"><button class="main" data-watch="${id}">شاهد البث</button>` +
     (admin ? `<button data-edit="${id}">تعديل</button><button data-del="${id}">حذف</button>` : "") + "</div>";
   const order = { live:0, soon:1, done:2 };
@@ -149,7 +174,7 @@ function render() {
   if (tab === "matches") rows = Object.entries(data.matches)
     .sort(([,a],[,b]) => order[a.status]-order[b.status] || String(a.time).localeCompare(b.time))
     .map(([id,m]) => `<div class="row"><div class="meta"><span>${esc(m.league)}</span><span class="${m.status==="live"?"live":""}">${STATUS[m.status] || ""}</span></div>
-      <div class="board"><span><i class="badge">${esc([...String(m.home||"")][0])}</i>${esc(m.home)}</span><span class="score"><bdi>${esc(m.score || "VS")}</bdi></span><span><i class="badge">${esc([...String(m.away||"")][0])}</i>${esc(m.away)}</span></div>
+      <div class="board"><span>${logo(m.home, m.homeLogo)}${esc(m.home)}</span><span class="score"><bdi>${esc(m.score || "VS")}</bdi></span><span>${logo(m.away, m.awayLogo)}${esc(m.away)}</span></div>
       <div class="meta"><span>${esc(new Date(m.time).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"}))}</span></div>${acts(id)}</div>`);
   if (tab === "channels") rows = Object.entries(data.channels)
     .map(([id,c]) => `<div class="row"><b>📺 ${esc(c.name)}</b>${acts(id)}</div>`);
@@ -161,23 +186,9 @@ function render() {
 
 function stop() { hls?.destroy(); hls = null; $("#screen").innerHTML = ""; $("#player").hidden = true; }
 
-async function watch(id) {
-  if (!admin) { $("#login").hidden = false; return scrollTo(0,0); }
-  let url;
-  try { url = (await get(ref(db,`streams/${id}/url`))).val(); }
-  catch { return alert("لا يمكنك المشاهدة، قد يكون حسابك محظورًا."); }
-  if (!url?.startsWith("https://")) return alert("رابط البث غير متاح الآن.");
-  stop(); $("#player").hidden = false; scrollTo(0,0);
-  const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|live\/|embed\/))([\w-]{11})/);
-  if (/\.(m3u8|mp4)(\?|$)/i.test(url)) {
-    const v = Object.assign(document.createElement("video"), { controls:true, autoplay:true, playsInline:true });
-    $("#screen").append(v);
-    if (url.includes(".m3u8") && window.Hls?.isSupported()) { hls = new Hls(); hls.loadSource(url); hls.attachMedia(v); }
-    else v.src = url;
-  } else {
-    const src = yt ? "https://www.youtube.com/embed/"+yt[1] : url;
-    $("#screen").innerHTML = `<iframe src="${esc(src)}" allowfullscreen allow="autoplay; fullscreen; encrypted-media" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>`;
-  }
+/* ★ التوجيه لصفحة البث المنفصلة (توحيد مع index.html) */
+function watch(id) {
+  window.location.href = `watch.html?type=${tab}&id=${id}`;
 }
 
 document.onclick = async e => {
@@ -187,7 +198,7 @@ document.onclick = async e => {
     if (b.id === "close") stop();
     if (d.tab) { tab = d.tab; tabs(); if (tab === "settings") form({ news:$("#news").textContent }); }
     if ("cancel" in d) form();
-    if (d.watch) await watch(d.watch);
+    if (d.watch) watch(d.watch);
     if (d.edit) {
       const url = (await get(ref(db,`streams/${d.edit}/url`))).val();
       form({ ...data[tab][d.edit], url }, d.edit); scrollTo(0,0);
