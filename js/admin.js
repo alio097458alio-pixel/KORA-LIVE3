@@ -1,28 +1,32 @@
+// js/admin.js  — النسخة المصححة
 import { auth, db } from "./firebase-config.js";
 import {
-  signInWithEmailAndPassword,
+  signInAnonymously,
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import {
-  ref, onValue, set, remove, push, update, get
+  ref, onValue, set, remove, push
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
-const ADMIN_PHONE = "01152800730";     // ← رقمك (هو نفسه كلمة السر)
-const EMAIL_SUFFIX = "@koraplus.app";
-const ADMIN_PASSWORD = "01152800730";  // ← كلمة السر = رقم التليفون
+/* ====== ثوابت ====== */
+const ADMIN_PHONE    = "01152800730";   // رقمك
+const ADMIN_PASSWORD = "01152800730";   // كلمة السر = نفس الرقم
+
 /* ====== عناصر الصفحة ====== */
 const loginScreen = document.getElementById("loginScreen");
 const dashboard   = document.getElementById("dashboard");
 const loginMsg    = document.getElementById("loginMsg");
 const loginBtn    = document.getElementById("loginBtn");
 
-/* ====== تسجيل الدخول ====== */
-loginBtn.addEventListener("click", async () => {
-  const phone = document.getElementById("phone").value.trim();
-  const pass  = document.getElementById("password").value.trim();
+/* ====== دالة الرسائل ====== */
+function setMsg(text, cls = "") {
+  loginMsg.textContent = text;
+  loginMsg.className = "msg " + cls;
+}
 
- loginBtn.addEventListener("click", async () => {
+/* ====== تسجيل الدخول (مرة واحدة فقط) ====== */
+loginBtn.addEventListener("click", async () => {
   const phone = document.getElementById("phone").value.trim();
   const pass  = document.getElementById("password").value.trim();
 
@@ -31,46 +35,30 @@ loginBtn.addEventListener("click", async () => {
     return;
   }
 
-  // التحقق: الرقم لازم يكون رقمك + كلمة السر لازم تكون نفس الرقم
   if (phone !== ADMIN_PHONE || pass !== ADMIN_PASSWORD) {
     setMsg("⛔ البيانات غير صحيحة", "error");
     return;
   }
 
   try {
-    setMsg("⏳ جاري التحقق...", "");
-    await signInWithEmailAndPassword(auth, phone + EMAIL_SUFFIX, pass);
+    setMsg("⏳ جاري الدخول...", "");
+    await signInAnonymously(auth);
     setMsg("✅ تم الدخول بنجاح", "success");
   } catch (e) {
-    const msgs = {
-      "auth/invalid-credential": "بيانات غير صحيحة",
-      "auth/wrong-password": "كلمة المرور خاطئة",
-      "auth/user-not-found": "الحساب غير موجود في Firebase",
-      "auth/invalid-email": "صيغة الرقم خاطئة"
-    };
-    setMsg("❌ " + (msgs[e.code] || "تعذّر تسجيل الدخول"), "error");
+    setMsg("❌ " + (e.message || "تعذّر الدخول"), "error");
   }
 });
-function setMsg(text, cls = "") {
-  loginMsg.textContent = text;
-  loginMsg.className = "msg " + cls;
-}
 
 /* ====== مراقبة الحالة ====== */
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    loginScreen.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    initDashboard();
+  } else {
     loginScreen.classList.remove("hidden");
     dashboard.classList.add("hidden");
-    return;
   }
-  // تحقق من الرقم
-  if (!user.email.startsWith(ADMIN_PHONE)) {
-    await signOut(auth);
-    return;
-  }
-  loginScreen.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-  initDashboard();
 });
 
 /* ====== التبويبات ====== */
@@ -176,7 +164,6 @@ document.getElementById("matchForm").addEventListener("submit", async (e) => {
     await set(ref(db, `kora-plus/matches/${key}`), match);
     alert("✅ تم الحفظ بنجاح");
     resetForm();
-    // التبديل لتبويب المباريات
     document.querySelector('[data-tab="matches"]').click();
   } catch (err) {
     alert("❌ فشل الحفظ: " + err.message);
@@ -187,18 +174,18 @@ function editMatch(id) {
   const m = allMatches[id];
   if (!m) return;
 
-  document.getElementById("editId").value      = id;
-  document.getElementById("homeTeam").value    = m.homeTeam || "";
-  document.getElementById("awayTeam").value    = m.awayTeam || "";
-  document.getElementById("homeLogo").value    = m.homeLogo || "";
-  document.getElementById("awayLogo").value    = m.awayLogo || "";
-  document.getElementById("homeScore").value   = m.homeScore ?? 0;
-  document.getElementById("awayScore").value   = m.awayScore ?? 0;
-  document.getElementById("minute").value      = m.minute || "";
-  document.getElementById("league").value      = m.league || "";
-  document.getElementById("date").value        = m.date || "";
-  document.getElementById("status").value      = m.status || "live";
-  document.getElementById("streamUrl").value   = m.streamUrl || "";
+  document.getElementById("editId").value    = id;
+  document.getElementById("homeTeam").value  = m.homeTeam || "";
+  document.getElementById("awayTeam").value  = m.awayTeam || "";
+  document.getElementById("homeLogo").value  = m.homeLogo || "";
+  document.getElementById("awayLogo").value  = m.awayLogo || "";
+  document.getElementById("homeScore").value = m.homeScore ?? 0;
+  document.getElementById("awayScore").value = m.awayScore ?? 0;
+  document.getElementById("minute").value    = m.minute || "";
+  document.getElementById("league").value    = m.league || "";
+  document.getElementById("date").value      = m.date || "";
+  document.getElementById("status").value    = m.status || "live";
+  document.getElementById("streamUrl").value = m.streamUrl || "";
 
   document.querySelector('[data-tab="add"]').click();
   document.getElementById("pageTitle").textContent = "✏️ تعديل مباراة";
