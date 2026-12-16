@@ -22,14 +22,21 @@ loginBtn.addEventListener("click", async () => {
   const phone = document.getElementById("phone").value.trim();
   const pass  = document.getElementById("password").value.trim();
 
+ loginBtn.addEventListener("click", async () => {
+  const phone = document.getElementById("phone").value.trim();
+  const pass  = document.getElementById("password").value.trim();
+
   if (!phone || !pass) {
     setMsg("⚠️ املأ البيانات كاملة", "error");
     return;
   }
-  if (phone !== ADMIN_PHONE) {
-    setMsg("⛔ هذا الرقم غير مصرّح له بالدخول", "error");
+
+  // التحقق: الرقم لازم يكون رقمك + كلمة السر لازم تكون نفس الرقم
+  if (phone !== ADMIN_PHONE || pass !== ADMIN_PASSWORD) {
+    setMsg("⛔ البيانات غير صحيحة", "error");
     return;
   }
+
   try {
     setMsg("⏳ جاري التحقق...", "");
     await signInWithEmailAndPassword(auth, phone + EMAIL_SUFFIX, pass);
@@ -38,13 +45,12 @@ loginBtn.addEventListener("click", async () => {
     const msgs = {
       "auth/invalid-credential": "بيانات غير صحيحة",
       "auth/wrong-password": "كلمة المرور خاطئة",
-      "auth/user-not-found": "الحساب غير موجود",
+      "auth/user-not-found": "الحساب غير موجود في Firebase",
       "auth/invalid-email": "صيغة الرقم خاطئة"
     };
     setMsg("❌ " + (msgs[e.code] || "تعذّر تسجيل الدخول"), "error");
   }
 });
-
 function setMsg(text, cls = "") {
   loginMsg.textContent = text;
   loginMsg.className = "msg " + cls;
