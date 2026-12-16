@@ -27,7 +27,6 @@
   #hero .badge-img { width: 60px; height: 60px; }
 }
 
-  
 :root{
   color-scheme:light;
   --bg:#eef3ef;
@@ -354,8 +353,6 @@ form input,form select{width:100%}
   .acts button{width:100%}
 }
 
-
-
 /* =====================================
    KORA PLUS LIVE - PREMIUM LOGO DESIGN
 ===================================== */
@@ -523,8 +520,6 @@ header {
   }
 }
 
-
-  
 </style>
 </head>
 <body>
@@ -618,6 +613,8 @@ function tabs() {
   const t = { matches:"⚽ المباريات", channels:"📺 القنوات", ...(admin && { users:"👥 المستخدمين", settings:"📢 الإعلان" }) };
   $("#tabs").innerHTML = Object.entries(t).map(([k,v]) => `<button data-tab="${k}" class="${k===tab?"main":""}">${v}</button>`).join("");
   form(); render();
+}
+
 function form(v = {}, id = null) {
   editId = id;
   const f = $("#edit");
@@ -635,7 +632,7 @@ function form(v = {}, id = null) {
     : inp("news","نص الإعلان (اتركه فارغًا لإخفائه)","");
   f.innerHTML += `<button class="main">${id ? "💾 حفظ التعديل" : "🚀 نشر"}</button>` + (id ? '<button type="button" data-cancel>↺ إلغاء</button>' : "");
 }
-  
+
 $("#edit").onsubmit = async e => {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(e.target));
@@ -658,15 +655,23 @@ function render() {
   const hit = (...a) => a.join(" ").toLowerCase().includes(q);
   $("#filters").hidden = tab !== "matches";
   $("#filters").innerHTML = Object.entries({ all:"الكل", ...STATUS }).map(([k,t]) => `<button data-f="${k}" class="${k===filter?"main":""}">${t}</button>`).join("");
+
+  /* ★ دالة عرض الشعار (صورة أو حرف) */
+  const teamLogo = (name, logo) =>
+    logo && logo.trim()
+      ? `<img class="badge-img" src="${esc(logo)}" alt="${esc(name)}" onerror="this.outerHTML='<i class=&quot;badge&quot;>${esc([...String(name||'')][0])}</i>'">`
+      : `<i class="badge">${esc([...String(name||'')][0])}</i>`;
+  const team = (name, logo) => `<span>${teamLogo(name, logo)}${esc(name)}</span>`;
+
   const top = Object.entries(data.matches).find(([,m]) => m.status === "live");
   $("#hero").hidden = !top || tab !== "matches";
   if (top) {
-    const [id,m] = top, team = n => `<span><i class="badge">${esc([...String(n||"")][0])}</i>${esc(n)}</span>`;
+    const [id,m] = top;
     $("#hero").innerHTML = `
       <img src="logo.jpeg" alt="logo" class="hero-logo" onerror="this.style.display='none'">
       <span class="live">مباشر الآن</span>
       <div style="margin-top:6px;opacity:.9;font-weight:700">${esc(m.league)}</div>
-      <div class="board">${team(m.home)}<span class="score"><bdi>${esc(m.score || "VS")}</bdi></span>${team(m.away)}</div>
+      <div class="board">${team(m.home, m.homeLogo)}<span class="score"><bdi>${esc(m.score || "VS")}</bdi></span>${team(m.away, m.awayLogo)}</div>
       <button data-watch="${id}">▶ شاهد المباراة</button>
     `;
   }
@@ -676,9 +681,9 @@ function render() {
     .map(([id,m]) => `<div class="row">
       <div class="meta"><span>${esc(m.league)}</span><span class="${m.status==="live"?"live":""}">${STATUS[m.status] || ""}</span></div>
       <div class="board">
-        <span><i class="badge">${esc([...String(m.home||"")][0])}</i>${esc(m.home)}</span>
+        ${team(m.home, m.homeLogo)}
         <span class="score"><bdi>${esc(m.score || "VS")}</bdi></span>
-        <span><i class="badge">${esc([...String(m.away||"")][0])}</i>${esc(m.away)}</span>
+        ${team(m.away, m.awayLogo)}
       </div>
       <div class="meta"><span>📅 ${esc(new Date(m.time).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"}))}</span></div>
       ${acts(id)}</div>`);
@@ -692,22 +697,9 @@ function render() {
 
 function stop() { hls?.destroy(); hls = null; $("#screen").innerHTML = ""; $("#player").hidden = true; }
 
-async function watch(id) {
-  let url;
-  try { url = (await get(ref(db,`streams/${id}/url`))).val(); }
-  catch { return alert("تعذر تحميل البث، حاول مرة أخرى."); }
-  if (!url?.startsWith("https://")) return alert("رابط البث غير متاح الآن.");
-  stop(); $("#player").hidden = false; scrollTo({top:0,behavior:"smooth"});
-  const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|live\/|embed\/))([\w-]{11})/);
-  if (/\.(m3u8|mp4)(\?|$)/i.test(url)) {
-    const v = Object.assign(document.createElement("video"), { controls:true, autoplay:true, playsInline:true });
-    $("#screen").append(v);
-    if (url.includes(".m3u8") && window.Hls?.isSupported()) { hls = new Hls(); hls.loadSource(url); hls.attachMedia(v); }
-    else v.src = url;
-  } else {
-    const src = yt ? "https://www.youtube.com/embed/"+yt[1] : url;
-    $("#screen").innerHTML = `<iframe src="${esc(src)}" allowfullscreen allow="autoplay; fullscreen; encrypted-media" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>`;
-  }
+/* ★ watch() — تفتح صفحة البث المنفصلة */
+function watch(id) {
+  window.location.href = `watch.html?type=${tab}&id=${id}`;
 }
 
 document.onclick = async e => {
@@ -718,7 +710,7 @@ document.onclick = async e => {
     if (d.f) { filter = d.f; render(); }
     if (d.tab) { tab = d.tab; tabs(); if (tab === "settings") form({ news:$("#news").textContent }); }
     if ("cancel" in d) form();
-    if (d.watch) await watch(d.watch);
+    if (d.watch) watch(d.watch);
     if (d.edit) {
       const url = (await get(ref(db,`streams/${d.edit}/url`))).val();
       form({ ...data[tab][d.edit], url }, d.edit); scrollTo({top:0,behavior:"smooth"});
