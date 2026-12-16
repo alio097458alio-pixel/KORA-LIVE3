@@ -263,7 +263,7 @@ async function srSync(manual) {
     const ups = {}; let n = 0;
     for (const off of days) {
       const ds = loc(new Date(Date.now() + off * 864e5)).slice(0, 10);
-      const r = await fetch(`https://api.sportsrc.org/v2/fixtures?api_key=${encodeURIComponent(sr.key)}&date=${ds}`);
+      const r = await fetch(`bb0d510750a9dba6fdb59f84ecea16b4=${encodeURIComponent(sr.key)}&date=${ds}`);
       const j = await r.json().catch(() => ({}));
       if (!r.ok || j.status === "error") throw new Error(j.message || j.error || "HTTP " + r.status);
       for (const f of srList(j)) { const m = srMap(f); if (!m) continue; n++; for (const [k, x] of Object.entries(m.v)) ups[`matches/${m.id}/${k}`] = x; }
