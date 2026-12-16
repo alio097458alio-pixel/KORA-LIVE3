@@ -149,4 +149,72 @@ body { background: var(--bg); color: var(--text); min-height:100vh; }
 .stat-icon {
   width: 50px; height: 50px; border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
-  font-size
+  font-size: 22px;
+}
+.stat-card span { display: block; font-size: 26px; font-weight: 900; }
+.stat-card small { color: var(--muted); font-size: 12px; }
+
+/* ===== Matches List ===== */
+.matches-list { display: flex; flex-direction: column; gap: 12px; }
+
+.admin-match-row {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px;
+  display: flex; align-items: center; gap: 16px;
+  transition: .2s;
+}
+.admin-match-row:hover { border-color: var(--primary); }
+
+.row-teams {
+  flex: 1; font-weight: 700; font-size: 15px;
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;
+}
+.row-score {
+  background: var(--bg2); padding: 4px 12px; border-radius: 8px;
+  color: var(--primary); font-weight: 900;
+}
+.row-badge {
+  padding: 5px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+}
+.row-badge.live { background: var(--danger); color: #fff; }
+.row-badge.upcoming { background: var(--blue); color: #fff; }
+.row-badge.finished { background: #555; color: #ccc; }
+
+.row-actions { display: flex; gap: 8px; }
+.row-actions button {
+  padding: 8px 14px; border-radius: 8px; border: none;
+  cursor: pointer; font-weight: 700; font-size: 13px;
+  font-family: 'Cairo', sans-serif;
+}
+.btn-edit { background: var(--blue); color: #fff; }
+.btn-delete { background: var(--danger); color: #fff; }
+.btn-edit:hover, .btn-delete:hover { opacity: .85; }
+
+/* ===== Form ===== */
+.match-form {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 28px;
+}
+.form-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px; margin-bottom: 16px;
+}
+.field.full { grid-column: 1 / -1; }
+.form-actions {
+  display: flex; gap: 12px; justify-content: flex-end;
+  margin-top: 20px;
+}
+.form-actions .btn-primary { width: auto; padding: 14px 34px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .dashboard { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; }
+  .sidebar nav { flex-direction: row; }
+  .main { padding: 20px; }
+  .admin-match-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .row-actions { justify-content: flex-end; }
+  .topbar { flex-direction: column; gap: 10px; align-items: flex-start; }
+}
