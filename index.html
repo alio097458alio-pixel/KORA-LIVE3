@@ -7,6 +7,27 @@
 <link rel="icon" href="logo.jpeg" type="image/jpeg">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
+
+/* ===== شعارات الفرق (صور) ===== */
+.badge-img {
+  display: inline-block;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold);
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(10,122,64,.3);
+  transition: transform .3s;
+}
+.badge-img:hover { transform: scale(1.08) rotate(-3deg); }
+#hero .badge-img { width: 72px; height: 72px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+@media (max-width:640px) {
+  .badge-img { width: 48px; height: 48px; }
+  #hero .badge-img { width: 60px; height: 60px; }
+}
+
+  
 :root{
   color-scheme:light;
   --bg:#eef3ef;
@@ -597,8 +618,6 @@ function tabs() {
   const t = { matches:"⚽ المباريات", channels:"📺 القنوات", ...(admin && { users:"👥 المستخدمين", settings:"📢 الإعلان" }) };
   $("#tabs").innerHTML = Object.entries(t).map(([k,v]) => `<button data-tab="${k}" class="${k===tab?"main":""}">${v}</button>`).join("");
   form(); render();
-}
-
 function form(v = {}, id = null) {
   editId = id;
   const f = $("#edit");
@@ -608,12 +627,15 @@ function form(v = {}, id = null) {
   f.innerHTML = tab === "matches" ?
       inp("home","الفريق الأول") + inp("away","الفريق الثاني") + inp("league","البطولة") +
       inp("time","الموعد",'type="datetime-local" required') + inp("score","النتيجة مثل 2 - 1","") +
-      `<select name="status">${Object.entries(STATUS).map(([k,t]) => `<option value="${k}" ${v.status===k?"selected":""}>${t}</option>`).join("")}</select>` + url
+      `<select name="status">${Object.entries(STATUS).map(([k,t]) => `<option value="${k}" ${v.status===k?"selected":""}>${t}</option>`).join("")}</select>` +
+      inp("homeLogo","رابط شعار الفريق الأول (اختياري)",'type="url" pattern="https://.*"') +
+      inp("awayLogo","رابط شعار الفريق الثاني (اختياري)",'type="url" pattern="https://.*"') +
+      url
     : tab === "channels" ? inp("name","اسم القناة") + url
     : inp("news","نص الإعلان (اتركه فارغًا لإخفائه)","");
   f.innerHTML += `<button class="main">${id ? "💾 حفظ التعديل" : "🚀 نشر"}</button>` + (id ? '<button type="button" data-cancel>↺ إلغاء</button>' : "");
 }
-
+  
 $("#edit").onsubmit = async e => {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(e.target));
