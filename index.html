@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b17">
+  <meta name="description" content="كورة بلس لايف - تابع مباريات كرة القدم والنتائج المباشرة.">
+  <title>كورة بلس لايف | Kora Plus Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="كورة بلس لايف">
+        <span class="brand-mark">K<span>+</span></span>
+        <span class="brand-copy"><b>كورة بلس</b><small>KORA PLUS LIVE</small></span>
+      </a>
+      <nav class="main-nav">
+        <a class="active" href="#home">الرئيسية</a>
+        <a href="#matches">المباريات</a>
+        <a href="#about">عن الموقع</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" title="تغيير المظهر" aria-label="تغيير المظهر">◐</button>
+        <a class="admin-link" href="#admin">لوحة الإدارة <span>↗</span></a>
+      </div>
+      <button class="mobile-menu" id="mobileMenu" aria-label="فتح القائمة">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><i class="pulse"></i> مركز المباريات المباشرة</div>
+          <h1>كل لحظة في<br><span>قلب المباراة</span></h1>
+          <p>تابع جدول المباريات والنتائج المباشرة، واختر مصدر المشاهدة المتاح لمباراتك.</p>
+          <a class="primary-btn" href="#matches">شاهد المباريات <b>←</b></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="ball">⚽</div>
+          <div class="float-tag tag-live"><i class="pulse"></i> LIVE</div>
+          <div class="float-tag tag-score">90:00 <span>●</span></div>
+          <div class="hero-glow"></div>
+        </div>
+        <div class="hero-foot"><span>كرة القدم تجمعنا</span><span>تابع التغطية أولاً بأول</span></div>
+      </div>
+    </section>
+
+    <section class="stats container">
+      <div class="stat-card"><span class="stat-icon">◉</span><div><b id="liveCount">—</b><small>مباريات مباشرة</small></div></div>
+      <div class="stat-card"><span class="stat-icon">▦</span><div><b id="allCount">—</b><small>مباريات معروضة</small></div></div>
+      <div class="stat-card"><span class="stat-icon">↻</span><div><b id="lastUpdate">--:--</b><small>آخر تحديث</small></div></div>
+    </section>
+
+    <section class="matches-section container" id="matches">
+      <div class="section-heading">
+        <div><div class="eyebrow muted">لا تفوّت المواجهة</div><h2>المباريات <span>اليوم</span></h2></div>
+        <div class="date-chip" id="todayLabel">اليوم</div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-filter="all">الكل</button>
+          <button class="tab" data-filter="live"><i class="pulse"></i> مباشر الآن</button>
+          <button class="tab" data-filter="today">مباريات اليوم</button>
+        </div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن فريق أو دوري..."><kbd>⌕</kbd></label>
+      </div>
+
+      <div class="league-filter" id="leagueFilters">
+        <button class="league-chip active" data-league="all">كل البطولات</button>
+      </div>
+
+      <div id="notice" class="notice" hidden></div>
+      <div id="matchesGrid" class="matches-grid">
+        <div class="loading-state"><span class="loader"></span><b>جاري تحميل المباريات</b><small>نتصل بمصدر البيانات...</small></div>
+      </div>
+      <div class="load-more-wrap"><button id="loadMore" class="secondary-btn" hidden>تحميل المزيد <span>↓</span></button></div>
+    </section>
+
+    <section class="feature-band" id="about">
+      <div class="container feature-inner">
+        <div><div class="eyebrow">KORA PLUS LIVE</div><h2>المباراة أقرب إليك</h2><p>واجهة بسيطة وسريعة لمتابعة مباريات كرة القدم ومعلوماتها ومصادر المشاهدة المتاحة.</p></div>
+        <div class="feature-points"><span>✓ نتائج وتوقيتات</span><span>✓ تفاصيل المواجهات</span><span>✓ مصادر متعددة عند توفرها</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark">K<span>+</span></span><span class="brand-copy"><b>كورة بلس</b><small>KORA PLUS LIVE</small></span></a><p>© <span id="year"></span> Kora Plus Live. جميع الحقوق محفوظة.</p><a href="#home">العودة للأعلى ↑</a></div>
+    <div class="container legal-note">تظهر مصادر المشاهدة عندما يوفرها مزود البيانات. تأكد من امتلاكك حق استخدام أي محتوى تقوم بعرضه.</div>
+  </footer>
+
+  <div class="modal-backdrop" id="matchModal" hidden>
+    <section class="match-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-modal" id="closeModal" aria-label="إغلاق">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>
