@@ -1,0 +1,16 @@
+{
+  "name": "functions",
+  "description": "Secure Kora Plus Live proxy for Football Live Streaming API",
+  "main": "index.js",
+  "engines": {
+    "node": "20"
+  },
+  "scripts": {
+    "serve": "firebase emulators:start --only functions",
+    "deploy": "firebase deploy --only functions"
+  },
+  "dependencies": {
+    "firebase-functions": "^6.3.2"
+  },
+  "private": true
+}
