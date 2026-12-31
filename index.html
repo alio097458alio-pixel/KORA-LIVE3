@@ -17,14 +17,14 @@
 <style>
 :root{
   --bg-0:#05080f;--bg-1:#0a0e17;--bg-2:#0f1622;
-  --bg-card:#111a28;--bg-card-2:#16202f;--bg-card-hover:#1b2639;
+  --bg-card:#111a28;--bg-card-2:#16202f;
   --border:#1e2a3a;--border-glow:rgba(0,230,118,.35);
   --primary:#00e676;--primary-2:#00c853;--primary-glow:rgba(0,230,118,.45);
   --accent:#4fc3f7;--accent-2:#00b8d4;
   --danger:#ff3d57;--danger-glow:rgba(255,61,87,.4);
   --warn:#ffb300;--purple:#b388ff;
   --text:#e8eef5;--text-2:#b8c5d6;--text-muted:#7a8ca3;
-  --radius:16px;--radius-sm:11px;
+  --radius:16px;
   --shadow-lg:0 20px 60px rgba(0,0,0,.6);
   --shadow-md:0 8px 28px rgba(0,0,0,.45);
 }
@@ -172,16 +172,17 @@ body.stream-mode #streamPageView{display:block}
 .page-btn:disabled{opacity:.3;cursor:not-allowed}
 .page-info{font-size:.88rem;color:var(--text-2);font-weight:800;background:rgba(17,26,40,.6);padding:10px 18px;border-radius:10px;border:1px solid var(--border);font-family:'Orbitron',sans-serif}
 
+/* ===== الإعلان — صورة بعرض احترافي ===== */
 .ad-banner{max-width:1400px;margin:20px auto;padding:0 20px}
-.ad-card{background:linear-gradient(145deg,rgba(79,195,247,.1),rgba(179,136,255,.1));border:1px solid rgba(79,195,247,.35);border-radius:var(--radius);overflow:hidden;display:flex;align-items:center;gap:16px;padding:14px 18px;position:relative;box-shadow:0 8px 30px rgba(79,195,247,.15);animation:fadeIn .4s ease}
-.ad-card::before{content:'📢 إعلان';position:absolute;top:8px;left:12px;font-size:.62rem;font-weight:900;color:var(--accent);background:rgba(79,195,247,.15);padding:2px 8px;border-radius:10px;letter-spacing:.5px}
-.ad-img{width:110px;height:80px;object-fit:cover;border-radius:10px;flex-shrink:0;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.3)}
-.ad-content{flex:1;min-width:0}
-.ad-title{font-weight:900;font-size:1rem;color:var(--text);margin-bottom:4px}
-.ad-text{font-size:.84rem;color:var(--text-2);line-height:1.5}
-.ad-link{display:inline-block;margin-top:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04120a;text-decoration:none;padding:8px 16px;border-radius:9px;font-weight:900;font-size:.8rem;transition:.2s}
-.ad-link:hover{transform:scale(1.05);box-shadow:0 6px 18px rgba(79,195,247,.4)}
+.ad-card{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);animation:fadeIn .4s ease;position:relative}
+.ad-card::before{content:'📢';position:absolute;top:10px;right:12px;font-size:1rem;z-index:2;background:rgba(0,0,0,.55);width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(79,195,247,.4);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.ad-card a{display:block;text-decoration:none;color:inherit}
+.ad-image-full{width:100%;display:block;aspect-ratio:16/5;object-fit:cover;background:#000}
+.ad-body{padding:16px 20px}
+.ad-title{font-weight:900;font-size:1.1rem;color:var(--text);margin-bottom:6px}
+.ad-text{font-size:.88rem;color:var(--text-2);line-height:1.6}
 
+/* ===== صفحة البث ===== */
 .stream-page{max-width:1400px;margin:24px auto 60px;padding:0 20px}
 .stream-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .back-btn{background:rgba(17,26,40,.85);border:1px solid var(--border);color:var(--text);padding:10px 20px;border-radius:12px;font-family:inherit;font-weight:800;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .25s}
@@ -198,14 +199,34 @@ body.stream-mode #streamPageView{display:block}
 .stream-score-center{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:120px}
 .stream-score{font-family:'Orbitron',sans-serif;font-size:1.85rem;font-weight:900;color:var(--primary);text-shadow:0 0 18px var(--primary-glow)}
 
-.stream-layout{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+/* ===== تخطيط البث: السيرفرات فوق الفيديو ===== */
+.stream-layout{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+.servers-panel{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-md)}
+.servers-list{display:flex;flex-direction:column;gap:10px}
+.servers-list-title{font-size:.92rem;font-weight:900;color:var(--text);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.servers-list-title .count{background:rgba(0,230,118,.15);color:var(--primary);padding:2px 10px;border-radius:20px;font-size:.75rem}
+
+/* أزرار السيرفرات الاحترافية — شبكة */
+.servers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.server-btn{background:rgba(0,0,0,.32);border:1px solid var(--border);border-radius:12px;padding:12px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:all .25s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;text-align:center;min-height:92px;font-family:inherit}
+.server-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--primary),var(--accent));opacity:0;transition:opacity .3s;z-index:0}
+.server-btn > *{position:relative;z-index:1}
+.server-btn:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,230,118,.25)}
+.server-btn:hover::before{opacity:.10}
+.server-btn.active{border-color:var(--primary);background:rgba(0,230,118,.12);box-shadow:0 0 22px rgba(0,230,118,.28)}
+.server-btn.active::before{opacity:.16}
+.server-btn.featured{border-color:var(--warn);background:rgba(255,179,0,.08)}
+.server-btn.featured.active{border-color:var(--primary)}
+.server-ico{width:40px;height:40px;border-radius:10px;background:rgba(0,230,118,.14);border:1px solid rgba(0,230,118,.25);display:grid;place-items:center;font-size:1.15rem;flex-shrink:0}
+.server-btn.active .server-ico{background:rgba(0,230,118,.28);box-shadow:0 0 14px var(--primary-glow)}
+.server-btn-name{font-weight:900;font-size:.82rem;color:var(--text);line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.server-btn-sub{font-size:.68rem;color:var(--text-muted);font-weight:700}
+
 .player-card{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-lg)}
 .player-container{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 30px rgba(0,0,0,.6)}
-.player-container video,.player-container iframe{width:100%;height:100%;object-fit:contain;background:#000;display:block;border:none}
+.player-container video{width:100%;height:100%;object-fit:contain;background:#000;display:block;border:none}
 .player-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--text-muted);text-align:center;padding:24px;font-size:.92rem;font-weight:600;background:radial-gradient(circle at center,rgba(0,230,118,.06),rgba(0,0,0,.85) 75%)}
 .player-msg .big{font-size:3rem;opacity:.85}
-.player-msg a{color:var(--primary);font-size:.84rem;text-decoration:none;padding:9px 18px;border-radius:9px;font-weight:800;background:rgba(0,230,118,.12);border:1px solid rgba(0,230,118,.35);transition:.2s;margin-top:6px}
-.player-msg a:hover{background:rgba(0,230,118,.22)}
 
 .player-toolbar{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .active-server-pill{font-size:.82rem;font-weight:800;color:var(--text-2);display:flex;align-items:center;gap:8px}
@@ -214,28 +235,52 @@ body.stream-mode #streamPageView{display:block}
 .tool-btn{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:10px;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
 .tool-btn:hover{border-color:var(--primary);color:var(--primary);background:rgba(0,230,118,.08)}
 
-.servers-panel{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-md)}
-.servers-list{display:flex;flex-direction:column;gap:10px}
-.servers-list-title{font-size:.92rem;font-weight:900;color:var(--text);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.servers-list-title .count{background:rgba(0,230,118,.15);color:var(--primary);padding:2px 10px;border-radius:20px;font-size:.75rem}
-
-.server-item{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
-.server-item::before{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--primary);transform:scaleY(0);transition:transform .3s}
-.server-item:hover{border-color:var(--primary);background:rgba(0,230,118,.05);transform:translateX(-3px)}
-.server-item:hover::before{transform:scaleY(1)}
-.server-item.active{border-color:var(--primary);background:rgba(0,230,118,.1);box-shadow:0 0 18px rgba(0,230,118,.2)}
-.server-item.active::before{transform:scaleY(1)}
-.server-item.featured{border-color:var(--warn);background:rgba(255,179,0,.06)}
-
-.server-info{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
-.server-icon{width:40px;height:40px;border-radius:10px;background:rgba(0,230,118,.12);border:1px solid rgba(0,230,118,.2);display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
-.server-name{font-weight:800;font-size:.86rem;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.server-type{font-size:.7rem;color:var(--text-muted);font-weight:700}
-.play-btn{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#04120a;border:none;padding:8px 14px;border-radius:9px;font-family:inherit;font-weight:900;font-size:.76rem;cursor:pointer;flex-shrink:0;transition:.2s;box-shadow:0 3px 12px var(--primary-glow)}
-.play-btn:hover{transform:scale(1.05)}
-
 .note-box{background:rgba(79,195,247,.08);border:1px solid rgba(79,195,247,.25);border-radius:12px;padding:13px 15px;font-size:.8rem;color:#9dd7f5;margin-top:14px;line-height:1.7;display:flex;gap:10px;align-items:flex-start}
 .note-box strong{color:var(--accent)}
+
+/* ===== قسم الأخبار (شكل فيسبوك) ===== */
+.news-section{max-width:900px;margin:60px auto 40px;padding:0 20px}
+.news-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.news-head .line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.news-head .title{font-size:1.25rem;font-weight:900;display:flex;align-items:center;gap:10px}
+.news-head .title .badge{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04120a;font-size:.72rem;padding:3px 12px;border-radius:20px;font-weight:900}
+
+.news-feed{display:flex;flex-direction:column;gap:18px}
+.post{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);animation:cardIn .5s ease both}
+.post-head{display:flex;align-items:center;gap:12px;padding:16px 18px 12px}
+.post-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;font-size:1.3rem;flex-shrink:0;overflow:hidden;box-shadow:0 0 16px var(--primary-glow)}
+.post-avatar img{width:100%;height:100%;object-fit:cover}
+.post-meta{flex:1;min-width:0}
+.post-author{font-weight:900;font-size:.95rem;color:var(--text);display:flex;align-items:center;gap:6px}
+.post-author .verified{color:var(--accent);font-size:.8rem}
+.post-time{font-size:.74rem;color:var(--text-muted);font-weight:700;margin-top:2px}
+.post-body{padding:0 18px 14px}
+.post-text{font-size:.92rem;color:var(--text-2);line-height:1.75;white-space:pre-wrap;font-weight:600}
+.post-image{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#0a0e17}
+.post-stats{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;font-size:.76rem;color:var(--text-muted);font-weight:700;border-top:1px solid var(--border)}
+.post-stats .reacts{display:flex;align-items:center;gap:6px}
+.post-stats .reacts .ico{font-size:.9rem}
+
+.post-actions{display:flex;border-top:1px solid var(--border);padding:4px 8px}
+.post-action{flex:1;background:transparent;border:none;color:var(--text-2);padding:11px 8px;border-radius:10px;font-family:inherit;font-weight:800;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:.2s}
+.post-action:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.post-action.liked{color:var(--danger)}
+.post-action.liked .heart{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
+
+.comments-box{border-top:1px solid var(--border);padding:14px 18px;display:none;flex-direction:column;gap:12px;background:rgba(0,0,0,.18)}
+.comments-box.open{display:flex}
+.comment{display:flex;gap:10px;align-items:flex-start}
+.comment-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--accent));display:grid;place-items:center;font-size:.95rem;flex-shrink:0;overflow:hidden}
+.comment-avatar img{width:100%;height:100%;object-fit:cover}
+.comment-bubble{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:14px;padding:8px 13px;flex:1;min-width:0}
+.comment-author{font-weight:900;font-size:.8rem;color:var(--text);margin-bottom:2px}
+.comment-text{font-size:.84rem;color:var(--text-2);line-height:1.6;font-weight:600}
+.comment-input-row{display:flex;gap:8px;margin-top:4px}
+.comment-input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:20px;padding:10px 15px;color:var(--text);font-family:inherit;font-size:.84rem;font-weight:600;outline:none;transition:.2s}
+.comment-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,230,118,.12)}
+.comment-send{background:linear-gradient(135deg,var(--primary),var(--primary-2));border:none;color:#04120a;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1rem;display:grid;place-items:center;flex-shrink:0;transition:.2s;box-shadow:0 4px 14px var(--primary-glow)}
+.comment-send:hover{transform:scale(1.08)}
 
 footer{border-top:1px solid var(--border);padding:40px 20px 30px;text-align:center;color:var(--text-muted);font-size:.82rem;line-height:1.9;position:relative}
 footer::before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--primary),transparent);opacity:.4}
@@ -245,7 +290,6 @@ footer .stats-line span{color:var(--text-2);font-weight:700}
 footer .stats-line strong{color:var(--primary)}
 footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;margin-inline:auto}
 
-@media (max-width:1024px){.stream-layout{grid-template-columns:1fr}}
 @media (max-width:768px){
   .hero{padding:26px 16px 4px}
   .hero h1{font-size:1.4rem}
@@ -277,6 +321,16 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   .pagination{padding:0 14px;margin-bottom:40px}
   .page-btn{padding:10px 18px;font-size:.8rem}
   .page-info{font-size:.78rem;padding:9px 14px}
+  .servers-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+  .server-btn{min-height:84px;padding:10px}
+  .server-btn-name{font-size:.76rem}
+  .news-section{padding:0 14px;margin:40px auto 30px}
+  .news-head .title{font-size:1.05rem}
+  .post-head{padding:14px 14px 10px}
+  .post-body{padding:0 14px 12px}
+  .post-text{font-size:.86rem}
+  .post-action{font-size:.76rem;padding:10px 4px}
+  .ad-image-full{aspect-ratio:16/7}
 }
 @media (max-width:380px){
   .logo-text .main{font-size:1.05rem}
@@ -291,9 +345,7 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
 </style>
 
 <script>
-/* =====================================================================
-   🌐 الترجمة
-   ===================================================================== */
+/* ==================== الترجمة ==================== */
 (() => {
   const T = {
     "English Premier League": "الدوري الإنجليزي الممتاز",
@@ -428,7 +480,7 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
 <main id="homeView">
   <section class="hero">
     <h1>شاهد مباريات كرة القدم <span class="grad">مباشرة</span> بجودة عالية ⚽</h1>
-    <p>نتائج مباشرة • مباريات منتهية وقادمة • روابط بث متعددة • تغطية عالمية لأكثر من 330 دوري</p>
+    <p>نتائج مباشرة • مباريات اليوم وغداً وأمس • روابط بث متعددة • تغطية عالمية لأكثر من 330 دوري</p>
   </section>
 
   <div class="ad-banner" id="adBanner"></div>
@@ -467,6 +519,15 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
     <div class="page-info" id="pageInfo">صفحة 1</div>
     <button class="page-btn" id="nextBtn">التالي →</button>
   </div>
+
+  <!-- ===== قسم الأخبار أسفل الصفحة ===== -->
+  <section class="news-section" id="newsSection" style="display:none">
+    <div class="news-head">
+      <div class="title">📰 أخبار كرة القدم <span class="badge" id="newsCount">0</span></div>
+      <div class="line"></div>
+    </div>
+    <div class="news-feed" id="newsFeed"></div>
+  </section>
 </main>
 
 <section id="streamPageView" class="stream-page">
@@ -492,19 +553,24 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   </div>
 
   <div class="stream-layout">
+    <!-- ⭐ السيرفرات فوق الفيديو -->
+    <aside class="servers-panel">
+      <div class="servers-list" id="serversList"></div>
+    </aside>
+
     <div class="player-card">
       <div id="streamCustomHeader"></div>
       <div class="player-container" id="playerContainer">
         <video id="videoPlayer" controls playsinline webkit-playsinline></video>
         <div class="player-msg" id="playerMsg">
           <div class="big">📺</div>
-          <div>اختر خادماً من القائمة لبدء التشغيل</div>
+          <div>اختر خادماً من الأعلى لبدء التشغيل</div>
         </div>
       </div>
       <div class="player-toolbar">
         <div class="active-server-pill">
           <span class="dot"></span>
-          <span id="activeServerLabel">لم يتم اختيار سيرفر</span>
+          <span id="activeServerLabel">لم يتم اختيار خادم</span>
         </div>
         <div class="player-actions">
           <button class="tool-btn" id="reloadStreamBtn">🔄 إعادة تشغيل</button>
@@ -513,12 +579,9 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
       </div>
       <div class="note-box">
         <span>💡</span>
-        <span><strong>ملاحظة:</strong> بعض الخوادم قد تتطلب رؤوساً مخصصة (Referer / User-Agent) أو حماية DRM وقد لا تعمل مباشرة داخل المتصفح.</span>
+        <span><strong>ملاحظة:</strong> بعض الخوادم قد تتطلب رؤوساً مخصصة أو حماية خاصة وقد لا تعمل مباشرة داخل المتصفح. جرّب خادماً آخر من القائمة أعلاه.</span>
       </div>
     </div>
-    <aside class="servers-panel">
-      <div class="servers-list" id="serversList"></div>
-    </aside>
   </div>
 </section>
 
@@ -529,7 +592,7 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
     <span>🌍 <strong>330+</strong> دوري</span>
     <span>⚡ تحديث <strong>فوري</strong></span>
     <span>📺 خوادم <strong>متعددة</strong></span>
-    <span>🔐 <strong>DRM</strong> مدعوم</span>
+    <span>🔐 <strong>جودة</strong> عالية</span>
   </div>
   <div class="disclaimer">
     ⚠️ هذا الموقع لا يستضيف أي محتوى بشكل مباشر، بل يجمع مصادر بث متاحة للعموم.
@@ -538,7 +601,7 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getDatabase, ref, onValue, set, update, get }
+import { getDatabase, ref, onValue, update }
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
 const firebaseConfig = {
@@ -552,6 +615,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db  = getDatabase(app);
 
+/* ==================== الإعدادات الداخلية (غير ظاهرة للمستخدم) ==================== */
 const CONFIG = {
   API_KEY : 'f21513f461mshbb73f8a3498b762p1c3613jsnf7e9a449c881',
   API_HOST: 'football-live-streaming-api.p.rapidapi.com',
@@ -561,12 +625,9 @@ const HEADERS = {
   'X-RapidAPI-Key' : CONFIG.API_KEY,
   'X-RapidAPI-Host': CONFIG.API_HOST
 };
-
 const MATCHORA = { BASE: 'https://matchora.st' };
 
-/* =====================================================================
-   State
-   ===================================================================== */
+/* ==================== State ==================== */
 const state = {
   status         : 'live',
   date           : '',
@@ -583,10 +644,12 @@ const state = {
   fbMatches      : {},
   fbServers      : {},
   fbSettings     : {},
+  fbNews         : {},
   matchoraCache  : {},
   matchoraIndex  : {},
   apiMatches     : [],
-  endedPersisted : {}
+  endedPersisted : {},
+  newsPosts      : []
 };
 
 const $ = id => document.getElementById(id);
@@ -601,9 +664,7 @@ const serversList     = $('serversList');
 const sectionTitle    = $('sectionTitle');
 const activeServerLbl = $('activeServerLabel');
 
-/* =====================================================================
-   Helpers
-   ===================================================================== */
+/* ==================== Helpers ==================== */
 function formatTime(ts){
   if(!ts) return '--:--';
   const d = new Date(Number(ts) * 1000);
@@ -616,7 +677,6 @@ function formatDate(ts){
   if(isNaN(d.getTime())) return '';
   return d.toLocaleDateString('ar-EG', {day:'2-digit', month:'short'});
 }
-
 function normalizeStatus(s){
   const st = String(s || '').toLowerCase().trim();
   if(st === 'live' || st === 'inprogress' || st === '1h' || st === '2h' || st === 'ht' || st === 'l') return 'live';
@@ -624,7 +684,6 @@ function normalizeStatus(s){
   if(st === 'vs' || st === 'upcoming' || st === 'notstarted' || st === 'ns' || st === 'soon' || st === 'scheduled') return 'vs';
   return 'vs';
 }
-
 function statusLabel(s){
   const st = normalizeStatus(s);
   if(st === 'live') return {text:'مباشر', cls:'live'};
@@ -632,16 +691,9 @@ function statusLabel(s){
   if(st === 'ended') return {text:'منتهية', cls:'ended'};
   return {text:'—', cls:'ended'};
 }
-
 function isLive(m){ return normalizeStatus(m.match_status || m.status) === 'live'; }
 function isEnded(m){ return normalizeStatus(m.match_status || m.status) === 'ended'; }
 function isUpcoming(m){ return normalizeStatus(m.match_status || m.status) === 'vs'; }
-
-function isBroken(m){
-  const h = String(m.home_team_name || m.homeName || '').trim();
-  const a = String(m.away_team_name || m.awayName || '').trim();
-  return !h || !a || h === '؟' || a === '؟' || h === 'الفريق المضيف' || a === 'الفريق الضيف';
-}
 
 function escapeHtml(str){
   if(str == null) return '';
@@ -656,7 +708,6 @@ function matchKey(m){
   const time = Math.floor(Number(m.match_time || m.matchTime || m.kickoff || 0) / 3600) * 3600;
   return `${home}-${away}-${time}`;
 }
-
 function normalizeTeamName(s){
   return String(s || '').toLowerCase()
     .replace(/fc|sc|club|united|city|sporting|sport|c\.?f\.?/g, '')
@@ -669,9 +720,25 @@ function findMatchingKey(homeName, awayName){
   return state.matchoraIndex[`${hNorm}__${aNorm}`] || state.matchoraIndex[`${aNorm}__${hNorm}`] || null;
 }
 
-/* =====================================================================
-   Firebase Listeners
-   ===================================================================== */
+/* ==================== ⭐ فلترة التاريخ: اليوم + غد + أمس ==================== */
+function startOfDay(d){
+  const x = new Date(d);
+  x.setHours(0,0,0,0);
+  return x;
+}
+function isWithinWindow(matchTime){
+  if(!matchTime) return true; // بدون وقت → نعرضه
+  const d = new Date(Number(matchTime) * 1000);
+  if(isNaN(d.getTime())) return true;
+  const today = startOfDay(new Date());
+  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
+  const tomorrow  = new Date(today); tomorrow.setDate(today.getDate() + 1);
+  const endOfTomorrow = new Date(tomorrow); endOfTomorrow.setHours(23,59,59,999);
+  const startOfYesterday = new Date(yesterday); startOfYesterday.setHours(0,0,0,0);
+  return d >= startOfYesterday && d <= endOfTomorrow;
+}
+
+/* ==================== Firebase Listeners ==================== */
 function bindFirebase(){
   onValue(ref(db, 'settings'), snap => {
     state.fbSettings = snap.val() || {};
@@ -690,22 +757,25 @@ function bindFirebase(){
     if(state.currentMatch) refreshServersPanel();
     applyFiltersAndRender();
   });
+
+  // ⭐ الأخبار من Firebase
+  onValue(ref(db, 'news'), snap => {
+    state.fbNews = snap.val() || {};
+    buildNewsPosts();
+    renderNews();
+  });
 }
 
-/* =====================================================================
-   ⭐⭐⭐ Merge Firebase + API + Matchora — ذكي
-   ===================================================================== */
+/* ==================== Merge ==================== */
 function mergeStoredMatches(){
   const merged = [];
   const seenKeys = new Set();
 
-  // 1) Firebase أولاً (لها أولوية)
+  // 1) Firebase أولاً
   Object.entries(state.fbMatches || {}).forEach(([k, fb]) => {
     if(!fb || typeof fb !== 'object') return;
     const homeName = String(fb.homeName || fb.home_team_name || '').trim();
     const awayName = String(fb.awayName || fb.away_team_name || '').trim();
-
-    // ⭐ تخطي الفارغة تماماً
     if(!homeName || !awayName) return;
     if(homeName === '؟' || awayName === '؟') return;
 
@@ -744,7 +814,6 @@ function mergeStoredMatches(){
 
     const k = matchKey(am);
     if(seenKeys.has(k)){
-      // دمج السيرفرات
       const existing = merged.find(m => matchKey(m) === k || m._fbKey === k);
       if(existing && Array.isArray(am.servers)){
         existing.servers = [...(existing.servers || []), ...am.servers];
@@ -752,14 +821,10 @@ function mergeStoredMatches(){
       return;
     }
     seenKeys.add(k);
-    merged.push({
-      ...am,
-      _visible: true,
-      _fromAPI: true
-    });
+    merged.push({ ...am, _visible: true, _fromAPI: true });
   });
 
-  // 3) تطبيق تعديلات Firebase على كل شيء
+  // 3) تطبيق تعديلات Firebase
   merged.forEach(m => {
     const k = m._fbKey || matchKey(m);
     const fb = state.fbMatches[k];
@@ -784,11 +849,9 @@ function mergeStoredMatches(){
       m.customHeaderText = m.customHeaderText || '';
       m._visible = m._visible !== false;
     }
-
     m._fbKey = k;
     m._fbServers = state.fbServers[k] || null;
 
-    // دمج سيرفرات matchora
     const moKey = findMatchingKey(m.home_team_name, m.away_team_name);
     if(moKey && state.matchoraCache[moKey]){
       m._matchoraServers = state.matchoraCache[moKey];
@@ -797,7 +860,7 @@ function mergeStoredMatches(){
     }
   });
 
-  // 4) ترتيب
+  // 4) ترتيب: trending ثم order (من Firebase) — كما رتّب المنشئ
   merged.sort((a, b) => {
     const ta = a.trending ?? 9999;
     const tb = b.trending ?? 9999;
@@ -808,13 +871,10 @@ function mergeStoredMatches(){
   state.allMatches = merged;
 }
 
-/* =====================================================================
-   ⭐⭐⭐ Apply Settings — الصيانة + الشعار + الإعلان
-   ===================================================================== */
+/* ==================== ⭐ Settings ==================== */
 function applySettings(){
   const s = state.fbSettings || {};
 
-  // ⭐ الصيانة — تعمل فعلياً
   if(s.maintenance === true || s.maintenance === 'true'){
     if(!document.getElementById('maintenanceOverlay')){
       const overlay = document.createElement('div');
@@ -847,29 +907,31 @@ function applySettings(){
     }
   }
 
-  // الإعلان
+  // ⭐ الإعلان — صورة بعرض احترافي بدون كلمات "المزيد"
   const ad = s.ad || {};
   const banner = $('adBanner');
   if(banner){
-    if(ad.active && (ad.title || ad.text || ad.image)){
-      banner.innerHTML = `
-        <div class="ad-card">
-          ${ad.image ? `<img class="ad-img" src="${escapeHtml(ad.image)}" alt="" onerror="this.style.display='none'">` : ''}
-          <div class="ad-content">
-            ${ad.title ? `<div class="ad-title">${escapeHtml(ad.title)}</div>` : ''}
-            ${ad.text  ? `<div class="ad-text">${escapeHtml(ad.text)}</div>` : ''}
-            ${ad.link  ? `<a class="ad-link" href="${escapeHtml(ad.link)}" target="_blank" rel="noopener">المزيد ↗</a>` : ''}
-          </div>
-        </div>`;
+    if(ad.active && (ad.image || ad.title || ad.text)){
+      const imgBlock = ad.image
+        ? `<img class="ad-image-full" src="${escapeHtml(ad.image)}" alt="" onerror="this.style.display='none'">`
+        : '';
+      const bodyBlock = (ad.title || ad.text)
+        ? `<div class="ad-body">
+             ${ad.title ? `<div class="ad-title">${escapeHtml(ad.title)}</div>` : ''}
+             ${ad.text  ? `<div class="ad-text">${escapeHtml(ad.text)}</div>` : ''}
+           </div>`
+        : '';
+      const inner = imgBlock + bodyBlock;
+      banner.innerHTML = ad.link
+        ? `<div class="ad-card"><a href="${escapeHtml(ad.link)}" target="_blank" rel="noopener">${inner}</a></div>`
+        : `<div class="ad-card">${inner}</div>`;
     } else {
       banner.innerHTML = '';
     }
   }
 }
 
-/* =====================================================================
-   Fetch Matches
-   ===================================================================== */
+/* ==================== Fetch Matches ==================== */
 async function fetchMatches(){
   if(state.loading) return;
   state.loading = true;
@@ -883,7 +945,7 @@ async function fetchMatches(){
 
   try{
     const res = await fetch(url, { headers: HEADERS });
-    if(res.status === 401 || res.status === 403) throw new Error('مفتاح API غير صالح');
+    if(res.status === 401 || res.status === 403) throw new Error('تعذّر الاتصال بالخدمة');
     if(res.status === 429) throw new Error('تم تجاوز الحد الأقصى للطلبات');
     if(!res.ok) throw new Error(`خطأ في الخادم (${res.status})`);
 
@@ -891,7 +953,7 @@ async function fetchMatches(){
     state.apiMatches = Array.isArray(data.matches) ? data.matches : [];
     state.pagination = data.pagination || null;
 
-    fetchMatchoraServers().catch(console.warn);
+    fetchMatchoraServers().catch(()=>{});
 
     mergeStoredMatches();
     applyFiltersAndRender();
@@ -904,7 +966,7 @@ async function fetchMatches(){
           <span class="icon">⚠️</span>
           <h3>تعذّر جلب المباريات</h3>
           <p>${escapeHtml(err.message || 'حدث خطأ')}</p>
-          <button onclick="window._fetchMatches()">🔄 إعادة المحاولة</button>
+          <button onclick="window._fetchMatches()" style="margin-top:14px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#04120a;border:none;padding:10px 22px;border-radius:10px;font-family:inherit;font-weight:900;cursor:pointer">🔄 إعادة المحاولة</button>
         </div>`;
       pagination.style.display = 'none';
     }
@@ -913,9 +975,7 @@ async function fetchMatches(){
   }
 }
 
-/* =====================================================================
-   Fetch Matchora
-   ===================================================================== */
+/* ==================== Fetch Matchora ==================== */
 async function fetchMatchoraServers(){
   try {
     const res = await fetch(MATCHORA.BASE + '/', {
@@ -961,7 +1021,7 @@ function parseMatchoraHTML(html){
 
 function mergeMatchoraData(matches){
   if(!Array.isArray(matches) || !matches.length) return;
-  let added = 0, updated = 0;
+  let updated = 0;
 
   matches.forEach(mo => {
     if(!mo || !mo.id) return;
@@ -989,7 +1049,7 @@ function mergeMatchoraData(matches){
         const prevS = prevById[sid];
         return {
           sid,
-          name: ch.name || `Channel ${idx+1}`,
+          name: ch.name || `خادم ${idx+1}`,
           url: ch.embed_url || `${MATCHORA.BASE}/embed/channel/${ch.id}`,
           type: 'direct',
           embed: true,
@@ -1002,26 +1062,26 @@ function mergeMatchoraData(matches){
         };
       });
 
-      const prevIds = new Set(prev.map(s => s.sid));
-      servers.forEach(s => { if(!prevIds.has(s.sid)) added++; });
-
       state.matchoraCache[key] = servers;
       updated++;
     }
   });
 
-  if(added > 0 || updated > 0){
+  if(updated > 0){
     mergeStoredMatches();
     applyFiltersAndRender();
     if(state.currentMatch) refreshServersPanel();
   }
 }
 
-/* =====================================================================
-   Filter & Render
-   ===================================================================== */
+/* ==================== ⭐ Filter & Render (مع فلترة التاريخ) ==================== */
 function applyFiltersAndRender(){
-  state.matches = state.allMatches.filter(m => m._visible !== false);
+  // فلترة: مرئي + ضمن نطاق أمس/اليوم/غد
+  state.matches = state.allMatches.filter(m => {
+    if(m._visible === false) return false;
+    if(!isWithinWindow(m.match_time)) return false;
+    return true;
+  });
   renderMatches();
   renderPagination();
   updateStats();
@@ -1033,7 +1093,7 @@ function renderMatches(){
       <div class="empty">
         <span class="icon">⚽</span>
         <h3>لا توجد مباريات مطابقة حالياً</h3>
-        <p>جرّب تغيير الفلتر</p>
+        <p>جرّب تغيير الفلتر أو عد لاحقاً</p>
       </div>`;
     return;
   }
@@ -1048,14 +1108,11 @@ function renderMatches(){
   });
 }
 
-/* =====================================================================
-   ⭐⭐⭐ getVisibleServers — كل السيرفرات
-   ===================================================================== */
+/* ==================== getVisibleServers ==================== */
 function getVisibleServers(m){
   const list = [];
   const seenUrls = new Set();
 
-  // 1) Firebase
   const fbServers = m._fbServers || {};
   Object.entries(fbServers).forEach(([sid, s]) => {
     if(!s || !s.url) return;
@@ -1065,7 +1122,6 @@ function getVisibleServers(m){
     list.push({ ...s, _sid: sid, _src: 'fb' });
   });
 
-  // 2) API servers
   const apiServers = Array.isArray(m.servers) ? m.servers : [];
   apiServers.forEach((s, idx) => {
     if(!s || !s.url) return;
@@ -1074,7 +1130,6 @@ function getVisibleServers(m){
     list.push({ ...s, _src: 'api', order: s.order ?? (1000 + idx) });
   });
 
-  // 3) Matchora
   const moServers = m._matchoraServers || [];
   moServers.forEach((s, idx) => {
     if(!s || !s.url) return;
@@ -1084,7 +1139,6 @@ function getVisibleServers(m){
     list.push({ ...s, _src: 'matchora', order: s.order ?? (2000 + idx) });
   });
 
-  // ترتيب
   list.sort((a, b) => {
     if(a.featured && !b.featured) return -1;
     if(!a.featured && b.featured) return 1;
@@ -1210,9 +1264,7 @@ function updateStats(){
   sectionTitle.innerHTML = `${titles[state.status] || '⚽ المباريات'} <span class="badge" id="sectionCount">${total}</span>`;
 }
 
-/* =====================================================================
-   Stream View
-   ===================================================================== */
+/* ==================== Stream View ==================== */
 function openStreamPage(match){
   if(!match) return;
   state.currentMatch = match;
@@ -1262,6 +1314,7 @@ function openStreamPage(match){
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
+/* ⭐ السيرفرات كأزرار احترافية فوق الفيديو */
 function refreshServersPanel(){
   const match = state.currentMatch;
   if(!match) return;
@@ -1272,35 +1325,32 @@ function refreshServersPanel(){
     serversList.innerHTML = `<div class="note-box"><span>⚠️</span><span>لا توجد خوادم بث متاحة لهذه المباراة حالياً.</span></div>`;
     playerMsg.style.display = 'flex';
     playerMsg.innerHTML = `<div class="big">🚫</div><div>لا تتوفر روابط بث لهذه المباراة</div>`;
-    activeServerLbl.textContent = 'لا توجد سيرفرات';
+    activeServerLbl.textContent = 'لا توجد خوادم';
     return;
   }
 
+  const buttonsHTML = allServers.map((s, i) => {
+    const type = (s.type || 'direct').toLowerCase();
+    const icon = type === 'drm' ? '🔐' : type === 'referer' ? '🔗' : (s.embed ? '🎬' : '▶️');
+    const typeAr = type === 'drm' ? 'محمي' : type === 'referer' ? 'مخصص' : (s.embed ? 'مشغل مدمج' : 'مباشر');
+    const featured = s.featured ? '⭐ ' : '';
+    const q = s.quality ? ` • ${s.quality}` : '';
+    return `
+      <button class="server-btn ${s.featured ? 'featured' : ''}" data-server-idx="${i}">
+        <div class="server-ico">${icon}</div>
+        <div class="server-btn-name">${featured}${escapeHtml(s.name || `خادم ${i+1}`)}</div>
+        <div class="server-btn-sub">${typeAr}${q}</div>
+      </button>`;
+  }).join('');
+
   serversList.innerHTML = `
     <div class="servers-list-title">
-      <span>📺 خوادم البث المتاحة</span>
+      <span>📺 اختر خادم البث</span>
       <span class="count">${allServers.length} خادم</span>
     </div>
-    ` + allServers.map((s, i) => {
-      const type = (s.type || 'direct').toLowerCase();
-      const icon = type === 'drm' ? '🔐' : type === 'referer' ? '🔗' : (s.embed ? '🎬' : '▶️');
-      const typeAr = type === 'drm' ? 'DRM محمي' : type === 'referer' ? 'يتطلب Referer' : (s.embed ? 'مشغل مدمج' : 'مباشر');
-      const featured = s.featured ? '⭐ ' : '';
-      const srcLabel = s._src === 'matchora' ? '🎯' : '';
-      return `
-        <div class="server-item ${s.featured ? 'featured' : ''}" data-server-idx="${i}">
-          <div class="server-info">
-            <div class="server-icon">${icon}</div>
-            <div style="min-width:0">
-              <div class="server-name">${featured}${srcLabel}${escapeHtml(s.name || `خادم ${i+1}`)}</div>
-              <div class="server-type">${typeAr}</div>
-            </div>
-          </div>
-          <button class="play-btn">تشغيل</button>
-        </div>`;
-    }).join('');
+    <div class="servers-grid">${buttonsHTML}</div>`;
 
-  const serverEls = serversList.querySelectorAll('.server-item');
+  const serverEls = serversList.querySelectorAll('.server-btn');
   serverEls.forEach(el => {
     el.addEventListener('click', () => {
       const idx = Number(el.dataset.serverIdx);
@@ -1337,15 +1387,16 @@ function stopPlayer(){
   video.style.display = 'block';
 }
 
+/* ⭐ تشغيل الخادم — بدون إظهار أي رابط للمستخدم */
 function playServer(server, el){
   if(!server || !server.url){
     playerMsg.style.display = 'flex';
-    playerMsg.innerHTML = `<div class="big">⚠️</div><div>رابط البث غير متاح لهذا الخادم</div>`;
+    playerMsg.innerHTML = `<div class="big">⚠️</div><div>هذا الخادم غير متاح حالياً</div>`;
     return;
   }
   state.currentServer = server;
   activeServerLbl.textContent = server.name || 'خادم بث مباشر';
-  serversList.querySelectorAll('.server-item').forEach(x => x.classList.remove('active'));
+  serversList.querySelectorAll('.server-btn').forEach(x => x.classList.remove('active'));
   if(el) el.classList.add('active');
   stopPlayer();
 
@@ -1369,21 +1420,22 @@ function playServer(server, el){
   if(type === 'drm'){
     playerMsg.style.display = 'flex';
     playerMsg.innerHTML = `<div class="big">🔐</div>
-      <div>هذا التدفق محمي بتقنية DRM</div>
-      <a href="${escapeHtml(url)}" target="_blank" rel="noopener">فتح الرابط في نافذة جديدة ↗</a>`;
+      <div>هذا التدفق محمي ولا يعمل مباشرة داخل المتصفح</div>
+      <div style="font-size:.8rem;opacity:.7">جرّب خادماً آخر من القائمة أعلاه</div>`;
     return;
   }
   if(type === 'referer'){
     playerMsg.style.display = 'flex';
     playerMsg.innerHTML = `<div class="big">🔗</div>
-      <div>هذا التدفق يتطلب رأس Referer مخصص</div>
-      <a href="${escapeHtml(url)}" target="_blank" rel="noopener">فتح الرابط في نافذة جديدة ↗</a>`;
+      <div>هذا التدفق يتطلب إعداداً خاصاً</div>
+      <div style="font-size:.8rem;opacity:.7">جرّب خادماً آخر من القائمة أعلاه</div>`;
     setTimeout(() => tryPlay(url), 400);
     return;
   }
   tryPlay(url);
 }
 
+/* ⭐ محاولة التشغيل — عند الفشل رسالة بدون أي رابط */
 function tryPlay(url){
   playerMsg.style.display = 'none';
   const isM3U8 = /\.m3u8(\?|$)/i.test(url) || url.includes('m3u8');
@@ -1398,8 +1450,8 @@ function tryPlay(url){
         if(data.fatal){
           playerMsg.style.display = 'flex';
           playerMsg.innerHTML = `<div class="big">❌</div>
-            <div>تعذّر تشغيل التدفق (خطأ HLS)</div>
-            <a href="${escapeHtml(url)}" target="_blank" rel="noopener">فتح الرابط ↗</a>`;
+            <div>تعذّر تشغيل التدفق من هذا الخادم</div>
+            <div style="font-size:.8rem;opacity:.7">جرّب خادماً آخر من القائمة أعلاه</div>`;
         }
       });
       state.currentHls = hls;
@@ -1409,7 +1461,7 @@ function tryPlay(url){
       video.play().catch(()=>{});
     } else {
       playerMsg.style.display = 'flex';
-      playerMsg.innerHTML = `<div>المتصفح لا يدعم تشغيل HLS مباشرة</div>`;
+      playerMsg.innerHTML = `<div class="big">⚠️</div><div>المتصفح لا يدعم تشغيل هذا التدفق</div>`;
     }
   } else if(isMPD){
     if(typeof dashjs !== 'undefined'){
@@ -1418,22 +1470,264 @@ function tryPlay(url){
       state.currentDash = player;
     } else {
       playerMsg.style.display = 'flex';
-      playerMsg.innerHTML = `<div>المتصفح لا يدعم تشغيل MPEG-DASH مباشرة</div>`;
+      playerMsg.innerHTML = `<div class="big">⚠️</div><div>المتصفح لا يدعم تشغيل هذا التدفق</div>`;
     }
   } else {
     video.src = url;
     video.play().catch(err => {
       playerMsg.style.display = 'flex';
       playerMsg.innerHTML = `<div class="big">⚠️</div>
-        <div>قد لا يدعم هذا التنسيق التشغيل المباشر</div>
-        <a href="${escapeHtml(url)}" target="_blank" rel="noopener">فتح الرابط ↗</a>`;
+        <div>تعذّر تشغيل هذا التنسيق مباشرة</div>
+        <div style="font-size:.8rem;opacity:.7">جرّب خادماً آخر من القائمة أعلاه</div>`;
     });
   }
 }
 
-/* =====================================================================
-   حفظ المنتهيات
-   ===================================================================== */
+/* ==================== ⭐ قسم الأخبار ==================== */
+const LIKE_ICONS = ['👍','❤️','🔥','⚽','😍','👏','💪','🎯'];
+const COMMENT_AVATARS = ['⚽','🔥','💚','🏆','⭐','🎯','👑','⚡'];
+
+function hashStr(s){
+  let h = 0;
+  for(let i=0;i<s.length;i++){ h = ((h<<5)-h) + s.charCodeAt(i); h |= 0; }
+  return Math.abs(h);
+}
+
+function buildNewsPosts(){
+  // الأخبار القادمة من Firebase (news) — مع بيانات افتراضية إذا لم توجد
+  const posts = [];
+  Object.entries(state.fbNews || {}).forEach(([k, p]) => {
+    if(!p || typeof p !== 'object') return;
+    const id = k;
+    const h = hashStr(id);
+    // ⭐ لايكات مختلفة لكل منشور
+    const baseLikes = Number(p.likes) || (100 + (h % 4800));
+    const likeIcon = LIKE_ICONS[h % LIKE_ICONS.length];
+    const shares = 20 + (h % 900);
+    const commentsCount = Array.isArray(p.comments) ? p.comments.length : (10 + (h % 380));
+    posts.push({
+      id,
+      author: p.author || 'KORA LIVE PRO',
+      avatar: p.avatar || '',
+      time: p.time || p.createdAt || 'الآن',
+      text: p.text || p.content || '',
+      image: p.image || '',
+      likeIcon,
+      baseLikes,
+      shares,
+      commentsCount,
+      comments: Array.isArray(p.comments) ? p.comments : [],
+      order: p.order ?? 9999
+    });
+  });
+
+  // إذا لم توجد منشورات في Firebase → منشورات احترافية افتراضية
+  if(!posts.length){
+    const defaults = [
+      {
+        id: 'default-1',
+        author: 'KORA LIVE PRO',
+        time: 'منذ ساعتين',
+        text: '⚽ تغطية شاملة لمباريات اليوم!\n\nتابع أحدث النتائج والملخصات والمباريات المباشرة بجودة عالية عبر منصتنا.\n\n#كرة_القدم #مباريات_اليوم #بث_مباشر',
+        image: 'https://images.unsplash.com/photo-1551958219-acbc608c6377?w=1200&q=80',
+        comments: [
+          {author:'أحمد', text:'تغطية ممتازة! استمر يا وحش 🔥'},
+          {author:'محمد', text:'جودة البث رائعة بصراحة 👏'}
+        ]
+      },
+      {
+        id: 'default-2',
+        author: 'KORA LIVE PRO',
+        time: 'منذ 5 ساعات',
+        text: '🏆 أبرز مواجهات الأسبوع!\n\nمباريات قوية ومثيرة تنتظركم، تأكد من متابعتها مباشرة على KORA LIVE PRO.\n\n#الدوري #مباريات #كرة',
+        image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80',
+        comments: [
+          {author:'يوسف', text:'متحمس للمباريات دي جدا ⚽'},
+          {author:'عمر', text:'شكراً على التغطية الممتازة ❤️'},
+          {author:'خالد', text:'أفضل منصة لمتابعة الكورة 💪'}
+        ]
+      },
+      {
+        id: 'default-3',
+        author: 'KORA LIVE PRO',
+        time: 'منذ 8 ساعات',
+        text: '📊 ملخص نتائج الأمس!\n\nنتائج مثيرة ومفاجآت قوية، شاهد الملخصات والنتائج الكاملة عبر المنصة.\n\n#نتائج #ملخصات #كرة_القدم',
+        image: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1200&q=80',
+        comments: [
+          {author:'سامي', text:'نتائج رائعة بصراحة 😍'},
+          {author:'كريم', text:'استمر في هذا العمل الرائع 🎯'}
+        ]
+      }
+    ];
+    defaults.forEach(d => {
+      const h = hashStr(d.id);
+      posts.push({
+        id: d.id,
+        author: d.author,
+        avatar: '',
+        time: d.time,
+        text: d.text,
+        image: d.image,
+        likeIcon: LIKE_ICONS[h % LIKE_ICONS.length],
+        baseLikes: 1500 + (h % 3800),
+        shares: 120 + (h % 800),
+        commentsCount: d.comments.length,
+        comments: d.comments,
+        order: 9999
+      });
+    });
+  }
+
+  posts.sort((a,b) => (a.order ?? 9999) - (b.order ?? 9999));
+  state.newsPosts = posts;
+}
+
+function renderNews(){
+  const section = $('newsSection');
+  const feed = $('newsFeed');
+  const countEl = $('newsCount');
+
+  if(!state.newsPosts.length){
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = 'block';
+  countEl.textContent = state.newsPosts.length;
+
+  feed.innerHTML = state.newsPosts.map((p, idx) => {
+    const h = hashStr(p.id);
+    const liked = false;
+    const commentsHTML = p.comments.map(c => {
+      const ah = hashStr((c.author||'') + (c.text||''));
+      return `
+        <div class="comment">
+          <div class="comment-avatar">${COMMENT_AVATARS[ah % COMMENT_AVATARS.length]}</div>
+          <div class="comment-bubble">
+            <div class="comment-author">${escapeHtml(c.author || 'مستخدم')}</div>
+            <div class="comment-text">${escapeHtml(c.text || '')}</div>
+          </div>
+        </div>`;
+    }).join('');
+
+    return `
+      <article class="post" data-post-id="${escapeHtml(p.id)}" style="animation-delay:${idx*0.05}s">
+        <div class="post-head">
+          <div class="post-avatar">
+            ${p.avatar ? `<img src="${escapeHtml(p.avatar)}" alt="" onerror="this.style.display='none'">` : '⚽'}
+          </div>
+          <div class="post-meta">
+            <div class="post-author">${escapeHtml(p.author)} <span class="verified">✔</span></div>
+            <div class="post-time">${escapeHtml(p.time)}</div>
+          </div>
+        </div>
+
+        ${p.text ? `<div class="post-body"><div class="post-text">${escapeHtml(p.text)}</div></div>` : ''}
+        ${p.image ? `<img class="post-image" src="${escapeHtml(p.image)}" alt="" onerror="this.style.display='none'">` : ''}
+
+        <div class="post-stats">
+          <div class="reacts">
+            <span class="ico">${p.likeIcon}</span>
+            <span class="like-count">${p.baseLikes.toLocaleString('en-US')}</span>
+          </div>
+          <div>
+            <span class="comments-count">${p.commentsCount}</span> تعليق • <span>${p.shares}</span> مشاركة
+          </div>
+        </div>
+
+        <div class="post-actions">
+          <button class="post-action like-btn" data-post-id="${escapeHtml(p.id)}">
+            <span class="heart">${p.likeIcon}</span> أعجبني
+          </button>
+          <button class="post-action comment-toggle" data-post-id="${escapeHtml(p.id)}">
+            💬 تعليق
+          </button>
+          <button class="post-action share-btn">↗ مشاركة</button>
+        </div>
+
+        <div class="comments-box" data-comments-for="${escapeHtml(p.id)}">
+          <div class="comments-list">${commentsHTML}</div>
+          <div class="comment-input-row">
+            <input class="comment-input" type="text" placeholder="اكتب تعليقاً..." data-input-for="${escapeHtml(p.id)}">
+            <button class="comment-send" data-send-for="${escapeHtml(p.id)}">➤</button>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+
+  // ربط الأحداث
+  feed.querySelectorAll('.like-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pid = btn.dataset.postId;
+      const post = state.newsPosts.find(x => x.id === pid);
+      if(!post) return;
+      const countEl = btn.closest('.post').querySelector('.like-count');
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        post.baseLikes--;
+      } else {
+        btn.classList.add('liked');
+        post.baseLikes++;
+      }
+      if(countEl) countEl.textContent = post.baseLikes.toLocaleString('en-US');
+    });
+  });
+
+  feed.querySelectorAll('.comment-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pid = btn.dataset.postId;
+      const box = feed.querySelector(`.comments-box[data-comments-for="${pid}"]`);
+      if(box) box.classList.toggle('open');
+    });
+  });
+
+  feed.querySelectorAll('.comment-send').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pid = btn.dataset.sendFor;
+      const input = feed.querySelector(`.comment-input[data-input-for="${pid}"]`);
+      const box = feed.querySelector(`.comments-box[data-comments-for="${pid}"]`);
+      if(!input || !box) return;
+      const text = input.value.trim();
+      if(!text) return;
+
+      const post = state.newsPosts.find(x => x.id === pid);
+      const commentEl = document.createElement('div');
+      commentEl.className = 'comment';
+      const ah = hashStr('أنت' + text);
+      commentEl.innerHTML = `
+        <div class="comment-avatar">${COMMENT_AVATARS[ah % COMMENT_AVATARS.length]}</div>
+        <div class="comment-bubble">
+          <div class="comment-author">أنت</div>
+          <div class="comment-text">${escapeHtml(text)}</div>
+        </div>`;
+      box.querySelector('.comments-list').appendChild(commentEl);
+      input.value = '';
+
+      if(post){
+        post.commentsCount++;
+        const cEl = box.closest('.post').querySelector('.comments-count');
+        if(cEl) cEl.textContent = post.commentsCount;
+      }
+    });
+  });
+
+  feed.querySelectorAll('.share-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const postEl = btn.closest('.post');
+      const text = postEl.querySelector('.post-text')?.textContent || 'KORA LIVE PRO';
+      try {
+        if(navigator.share){
+          await navigator.share({ title: 'KORA LIVE PRO', text, url: location.href });
+        } else {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = '✓ تم النسخ';
+          setTimeout(() => { btn.textContent = '↗ مشاركة'; }, 1500);
+        }
+      } catch(e){}
+    });
+  });
+}
+
+/* ==================== حفظ المنتهيات ==================== */
 async function persistEndedMatches(){
   const ended = state.allMatches.filter(isEnded);
   if(!ended.length) return;
@@ -1463,9 +1757,7 @@ async function persistEndedMatches(){
   }
 }
 
-/* =====================================================================
-   Events
-   ===================================================================== */
+/* ==================== Events ==================== */
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -1496,7 +1788,7 @@ $('logoHome').addEventListener('click', () => {
 });
 $('reloadStreamBtn').addEventListener('click', () => {
   if(state.currentServer){
-    const activeEl = serversList.querySelector('.server-item.active');
+    const activeEl = serversList.querySelector('.server-btn.active');
     playServer(state.currentServer, activeEl);
   }
 });
@@ -1522,9 +1814,7 @@ function showLoader(){
     </div>`;
 }
 
-/* =====================================================================
-   Auto Refresh
-   ===================================================================== */
+/* ==================== Auto Refresh ==================== */
 function startAutoRefresh(){
   setInterval(async () => {
     if(document.hidden || document.body.classList.contains('stream-mode') || state.refreshing) return;
@@ -1533,23 +1823,23 @@ function startAutoRefresh(){
   }, 30 * 1000);
 
   setInterval(() => {
-    if(!document.hidden) fetchMatchoraServers().catch(console.warn);
+    if(!document.hidden) fetchMatchoraServers().catch(()=>{});
   }, 60 * 1000);
 
   setInterval(() => {
-    if(!document.hidden) persistEndedMatches().catch(console.warn);
+    if(!document.hidden) persistEndedMatches().catch(()=>{});
   }, 5 * 60 * 1000);
 }
 
-/* =====================================================================
-   Init
-   ===================================================================== */
+/* ==================== Init ==================== */
 (function init(){
   bindFirebase();
+  buildNewsPosts();
+  renderNews();
   fetchMatches().then(() => {
-    setTimeout(() => persistEndedMatches().catch(console.warn), 3000);
+    setTimeout(() => persistEndedMatches().catch(()=>{}), 3000);
   });
-  fetchMatchoraServers().catch(console.warn);
+  fetchMatchoraServers().catch(()=>{});
   startAutoRefresh();
 })();
 
