@@ -76,12 +76,13 @@ body.stream-mode #streamPageView{display:block}
 .hero p{color:var(--text-muted);font-size:.95rem;font-weight:600;max-width:640px;margin:0 auto}
 
 .controls{max-width:1400px;margin:26px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
-.tabs{display:flex;gap:6px;background:rgba(17,26,40,.7);backdrop-filter:blur(12px);padding:6px;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow-md)}
-.tab{padding:10px 20px;border-radius:10px;border:none;cursor:pointer;background:transparent;color:var(--text-muted);font-family:inherit;font-weight:800;font-size:.85rem;transition:all .25s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:7px;white-space:nowrap;position:relative;overflow:hidden}
+.tabs{display:flex;gap:6px;background:rgba(17,26,40,.7);backdrop-filter:blur(12px);padding:6px;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow-md);flex-wrap:wrap}
+.tab{padding:10px 18px;border-radius:10px;border:none;cursor:pointer;background:transparent;color:var(--text-muted);font-family:inherit;font-weight:800;font-size:.82rem;transition:all .25s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:7px;white-space:nowrap;position:relative;overflow:hidden}
 .tab .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .tab[data-status="live"] .dot{background:#ff3d57;box-shadow:0 0 8px #ff3d57}
 .tab[data-status="vs"] .dot{background:var(--accent);box-shadow:0 0 8px var(--accent)}
 .tab[data-status="ended"] .dot{background:var(--text-muted)}
+.tab[data-status="tomorrow"] .dot{background:var(--warn);box-shadow:0 0 8px var(--warn)}
 .tab[data-status=""] .dot{background:var(--purple);box-shadow:0 0 8px var(--purple)}
 .tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#04120a;box-shadow:0 6px 20px var(--primary-glow);transform:translateY(-1px)}
 .tab.active .dot{background:#04120a;box-shadow:none}
@@ -103,7 +104,18 @@ body.stream-mode #streamPageView{display:block}
 .section-title{font-size:1.1rem;font-weight:900;display:flex;align-items:center;gap:9px;color:var(--text)}
 .section-title .badge{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#04120a;font-size:.7rem;padding:3px 10px;border-radius:20px;font-weight:900}
 
-.matches-grid{max-width:1400px;margin:20px auto 60px;padding:0 20px;display:grid;grid-template-columns:1fr;gap:16px}
+/* ⭐ أقسام منفصلة: مباشر فوق، قادمة تحت */
+.day-group{margin:20px auto 0;max-width:1400px;padding:0 20px}
+.day-group-head{display:flex;align-items:center;gap:12px;margin:24px 0 14px}
+.day-group-head .line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.day-group-title{font-size:1.05rem;font-weight:900;display:flex;align-items:center;gap:9px;color:var(--text);background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);padding:8px 16px;border-radius:12px;box-shadow:var(--shadow-md)}
+.day-group-title .ico{font-size:1.2rem}
+.day-group-title .cnt{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#04120a;font-size:.72rem;padding:2px 10px;border-radius:20px;font-weight:900}
+.day-group-title.is-live{border-color:rgba(255,61,87,.4);background:linear-gradient(145deg,rgba(255,61,87,.14),rgba(255,61,87,.05))}
+.day-group-title.is-live .cnt{background:linear-gradient(135deg,#ff3d57,#ff6b7f);color:#fff}
+.day-group-title.is-soon{border-color:rgba(79,195,247,.35);background:linear-gradient(145deg,rgba(79,195,247,.12),rgba(79,195,247,.04))}
+
+.matches-grid{max-width:1400px;margin:0 auto 20px;padding:0 20px;display:grid;grid-template-columns:1fr;gap:16px}
 
 .match-card{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .35s cubic-bezier(.4,0,.2,1);position:relative;animation:cardIn .5s ease both;will-change:transform}
 @keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
@@ -138,12 +150,28 @@ body.stream-mode #streamPageView{display:block}
 .team-logo{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
 .team-name{font-size:.95rem;font-weight:800;line-height:1.3;max-width:240px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-.score-box{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:120px;padding:0 8px}
+.score-box{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:150px;padding:0 8px}
 .score{display:flex;align-items:center;gap:10px;font-family:'Orbitron',sans-serif;font-size:2.2rem;font-weight:900;letter-spacing:1px;line-height:1}
 .score .num{background:linear-gradient(180deg,var(--text),var(--text-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .match-card.live .score .num{background:linear-gradient(180deg,#fff,#ff8a9b);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 16px var(--danger-glow)}
 .score .sep{color:var(--text-muted);font-weight:400;font-size:1.4rem}
-.match-time{font-size:.76rem;color:var(--text-muted);font-weight:700;display:flex;align-items:center;gap:5px;white-space:nowrap}
+
+/* ⭐ الساعة الكبيرة الاحترافية */
+.big-time{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 16px;border-radius:14px;background:rgba(79,195,247,.1);border:1px solid rgba(79,195,247,.28);box-shadow:0 4px 16px rgba(79,195,247,.15)}
+.big-time .clock{font-family:'Orbitron',sans-serif;font-size:1.55rem;font-weight:900;color:var(--accent);letter-spacing:2px;text-shadow:0 0 16px rgba(79,195,247,.4);line-height:1}
+.big-time .date{font-size:.72rem;color:var(--text-muted);font-weight:700;letter-spacing:.3px}
+.match-card.live .big-time{background:rgba(255,61,87,.12);border-color:rgba(255,61,87,.35)}
+.match-card.live .big-time .clock{color:#ff8a9b;text-shadow:0 0 16px var(--danger-glow)}
+
+/* ⭐ عداد تنازلي احترافي */
+.countdown{display:flex;align-items:center;gap:6px;direction:ltr;margin-top:4px}
+.countdown .cd-box{min-width:42px;padding:6px 4px;border-radius:10px;background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid rgba(0,230,118,.3);box-shadow:0 3px 12px rgba(0,230,118,.12);display:flex;flex-direction:column;align-items:center;gap:1px}
+.countdown .cd-num{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:900;color:var(--primary);line-height:1;text-shadow:0 0 10px var(--primary-glow)}
+.countdown .cd-lbl{font-size:.52rem;color:var(--text-muted);font-weight:700;letter-spacing:.3px}
+.countdown .cd-sep{color:var(--primary);font-weight:900;font-size:.9rem;opacity:.6}
+.countdown.is-soon .cd-box{border-color:rgba(255,179,0,.45);box-shadow:0 3px 12px rgba(255,179,0,.2)}
+.countdown.is-soon .cd-num{color:var(--warn);text-shadow:0 0 10px rgba(255,179,0,.4)}
+
 .vs-label{font-family:'Orbitron',sans-serif;font-size:1.2rem;font-weight:900;color:var(--accent);letter-spacing:2px;padding:6px 14px;border-radius:10px;background:rgba(79,195,247,.1);border:1px solid rgba(79,195,247,.25)}
 
 .match-footer{padding:14px 20px;border-top:1px solid var(--border);background:rgba(0,0,0,.2);display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -166,13 +194,6 @@ body.stream-mode #streamPageView{display:block}
 .empty h3{color:var(--text);font-size:1.15rem;margin-bottom:8px;font-weight:800}
 .empty p{font-size:.88rem}
 
-.pagination{max-width:1400px;margin:0 auto 60px;padding:0 20px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
-.page-btn{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);color:var(--text);padding:12px 26px;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:800;font-size:.88rem;transition:all .25s;display:flex;align-items:center;gap:8px}
-.page-btn:hover:not(:disabled){border-color:var(--primary);color:var(--primary);transform:translateY(-2px);box-shadow:0 8px 24px var(--primary-glow)}
-.page-btn:disabled{opacity:.3;cursor:not-allowed}
-.page-info{font-size:.88rem;color:var(--text-2);font-weight:800;background:rgba(17,26,40,.6);padding:10px 18px;border-radius:10px;border:1px solid var(--border);font-family:'Orbitron',sans-serif}
-
-/* ===== الإعلان — صورة بعرض احترافي ===== */
 .ad-banner{max-width:1400px;margin:20px auto;padding:0 20px}
 .ad-card{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);animation:fadeIn .4s ease;position:relative}
 .ad-card::before{content:'📢';position:absolute;top:10px;right:12px;font-size:1rem;z-index:2;background:rgba(0,0,0,.55);width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(79,195,247,.4);box-shadow:0 4px 14px rgba(0,0,0,.4)}
@@ -196,17 +217,14 @@ body.stream-mode #streamPageView{display:block}
 .stream-team.away{justify-content:flex-end;text-align:left}
 .stream-team img{width:52px;height:52px;object-fit:contain;background:rgba(255,255,255,.04);border-radius:50%;padding:6px;border:1px solid rgba(255,255,255,.08);flex-shrink:0}
 .stream-team-name{font-size:1rem;font-weight:900;color:var(--text)}
-.stream-score-center{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:120px}
+.stream-score-center{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:130px}
 .stream-score{font-family:'Orbitron',sans-serif;font-size:1.85rem;font-weight:900;color:var(--primary);text-shadow:0 0 18px var(--primary-glow)}
 
-/* ===== تخطيط البث: السيرفرات فوق الفيديو ===== */
 .stream-layout{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
 .servers-panel{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-md)}
 .servers-list{display:flex;flex-direction:column;gap:10px}
 .servers-list-title{font-size:.92rem;font-weight:900;color:var(--text);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .servers-list-title .count{background:rgba(0,230,118,.15);color:var(--primary);padding:2px 10px;border-radius:20px;font-size:.75rem}
-
-/* أزرار السيرفرات الاحترافية — شبكة */
 .servers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .server-btn{background:rgba(0,0,0,.32);border:1px solid var(--border);border-radius:12px;padding:12px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:all .25s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;text-align:center;min-height:92px;font-family:inherit}
 .server-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--primary),var(--accent));opacity:0;transition:opacity .3s;z-index:0}
@@ -238,7 +256,7 @@ body.stream-mode #streamPageView{display:block}
 .note-box{background:rgba(79,195,247,.08);border:1px solid rgba(79,195,247,.25);border-radius:12px;padding:13px 15px;font-size:.8rem;color:#9dd7f5;margin-top:14px;line-height:1.7;display:flex;gap:10px;align-items:flex-start}
 .note-box strong{color:var(--accent)}
 
-/* ===== قسم الأخبار (شكل فيسبوك) ===== */
+/* ===== قسم الأخبار ===== */
 .news-section{max-width:900px;margin:60px auto 40px;padding:0 20px}
 .news-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .news-head .line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
@@ -296,12 +314,13 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   .hero p{font-size:.85rem}
   .controls{padding:0 14px;gap:10px}
   .tabs{width:100%;justify-content:space-between}
-  .tab{padding:9px 12px;font-size:.76rem;flex:1;justify-content:center;gap:5px}
+  .tab{padding:8px 9px;font-size:.72rem;flex:1;justify-content:center;gap:4px}
   .stats{padding:0 14px;grid-template-columns:repeat(2,1fr);gap:10px}
   .stat{padding:12px 14px}
   .stat-label{font-size:.66rem}
   .stat-value{font-size:1.25rem}
   .matches-grid{padding:0 14px;gap:12px}
+  .day-group{padding:0 14px}
   .section-head{padding:0 14px;margin-top:26px}
   .section-title{font-size:.95rem}
   .match-body{padding:18px 12px 14px;gap:8px}
@@ -309,6 +328,10 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   .team-logo{width:54px;height:54px}
   .team-name{font-size:.8rem;max-width:120px}
   .score{font-size:1.6rem}
+  .big-time{padding:6px 10px}
+  .big-time .clock{font-size:1.15rem}
+  .countdown .cd-box{min-width:34px;padding:5px 3px}
+  .countdown .cd-num{font-size:.82rem}
   .vs-label{font-size:1rem;padding:4px 10px}
   .match-header{padding:10px 14px}
   .match-footer{padding:10px 14px;flex-wrap:wrap}
@@ -318,9 +341,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   .stream-team,.stream-team.away{flex-direction:column;justify-content:center;text-align:center}
   .stream-team-name{font-size:.9rem}
   .stream-score{font-size:1.5rem}
-  .pagination{padding:0 14px;margin-bottom:40px}
-  .page-btn{padding:10px 18px;font-size:.8rem}
-  .page-info{font-size:.78rem;padding:9px 14px}
   .servers-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
   .server-btn{min-height:84px;padding:10px}
   .server-btn-name{font-size:.76rem}
@@ -331,6 +351,7 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   .post-text{font-size:.86rem}
   .post-action{font-size:.76rem;padding:10px 4px}
   .ad-image-full{aspect-ratio:16/7}
+  .day-group-title{font-size:.9rem;padding:7px 12px}
 }
 @media (max-width:380px){
   .logo-text .main{font-size:1.05rem}
@@ -338,6 +359,7 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   .live-dot{padding:6px 11px;font-size:.72rem}
   .stat-value{font-size:1.1rem}
   .score{font-size:1.4rem}
+  .big-time .clock{font-size:1rem}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -345,71 +367,157 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
 </style>
 
 <script>
-/* ==================== الترجمة ==================== */
+/* ==================== الترجمة الشاملة ==================== */
 (() => {
   const T = {
-    "English Premier League": "الدوري الإنجليزي الممتاز",
-    "Premier League": "الدوري الإنجليزي الممتاز",
-    "Egypt Premier League": "الدوري المصري الممتاز",
-    "Iraq Stars League": "دوري نجوم العراق",
-    "Saudi Pro League": "دوري روشن السعودي",
-    "La Liga": "الدوري الإسباني",
-    "Serie A": "الدوري الإيطالي",
-    "Bundesliga": "الدوري الألماني",
-    "Ligue 1": "الدوري الفرنسي",
-    "Champions League": "دوري أبطال أوروبا",
-    "UEFA Champions League": "دوري أبطال أوروبا",
-    "Europa League": "الدوري الأوروبي",
-    "World Cup": "كأس العالم",
-    "Africa Cup of Nations": "كأس أمم أفريقيا",
-    "Al Ahly": "الأهلي", "Zamalek": "الزمالك", "Pyramids": "بيراميدز", "Pyramids FC": "بيراميدز",
-    "Ismaily": "الإسماعيلي", "Al Masry": "المصري", "ENPPI": "إنبي", "Smouha": "سموحة",
-    "El Gouna": "الجونة", "Future FC": "مودرن سبورت", "Modern Sport": "مودرن سبورت",
-    "Ceramica Cleopatra": "سيراميكا كليوباترا", "Al Ittihad Alexandria": "الاتحاد السكندري",
-    "Al Nassr": "النصر السعودي", "Al Hilal": "الهلال السعودي", "Al Ittihad": "الاتحاد السعودي",
-    "Al Ahli Saudi": "الأهلي السعودي", "Al Ahli": "الأهلي السعودي", "Al Shabab": "الشباب",
-    "Al Ettifaq": "الاتفاق", "Al Taawoun": "التعاون", "Al Fateh": "الفتح", "Al Fayha": "الفيحاء",
-    "Al Khaleej": "الخليج", "Al Wehda": "الوحدة السعودي", "Al Tai": "الطائي", "Al Riyadh": "الرياض",
-    "Al Raed": "الرائد", "Al Hazem": "الحزم", "Al Okhdood": "الأخدود", "Al Kholood": "الخلود",
-    "Damac": "ضمك", "Al Shorta": "الشرطة العراقي", "Al Zawraa": "الزوراء",
-    "Al Quwa Al Jawiya": "القوة الجوية", "Al Talaba": "الطلبة", "Erbil": "أربيل",
-    "Duhok": "دهوك", "Mosul FC": "الموصل",
-    "Aston Villa": "أستون فيلا", "Liverpool": "ليفربول",
-    "Manchester United": "مانشستر يونايتد", "Man United": "مانشستر يونايتد",
-    "Manchester City": "مانشستر سيتي", "Man City": "مانشستر سيتي",
-    "Arsenal": "آرسنال", "Chelsea": "تشيلسي", "Tottenham": "توتنهام",
-    "Newcastle": "نيوكاسل", "Brighton": "برايتون", "West Ham": "وست هام",
-    "Everton": "إيفرتون", "Fulham": "فولهام", "Crystal Palace": "كريستال بالاس",
-    "Wolves": "وولفرهامبتون", "Nottingham Forest": "نوتنغهام فورست",
-    "Leicester City": "ليستر سيتي", "Southampton": "ساوثهامبتون",
-    "Bournemouth": "بورنموث", "Brentford": "برينتفورد", "Ipswich Town": "إيبسويتش تاون",
-    "Real Madrid": "ريال مدريد", "Barcelona": "برشلونة",
-    "Atletico Madrid": "أتلتيكو مدريد", "Sevilla": "إشبيلية",
-    "Real Betis": "ريال بيتيس", "Real Sociedad": "ريال سوسيداد",
-    "Valencia": "فالنسيا", "Villarreal": "فياريال", "Athletic Bilbao": "أتلتيك بلباو",
-    "Bayern Munich": "بايرن ميونخ", "Borussia Dortmund": "بوروسيا دورتموند",
-    "RB Leipzig": "لايبزيغ", "Bayer Leverkusen": "باير ليفركوزن",
-    "Juventus": "يوفنتوس", "Inter Milan": "إنتر ميلان", "AC Milan": "ميلان",
-    "Napoli": "نابولي", "Roma": "روما", "Lazio": "لاتسيو",
-    "PSG": "باريس سان جيرمان", "Marseille": "مارسيليا", "Lyon": "ليون", "Monaco": "موناكو",
-    "Benfica": "بنفيكا", "Porto": "بورتو", "Ajax": "أياكس", "PSV": "آيندهوفن", "Feyenoord": "فينورد",
-    "Al Ain": "العين", "Al Wasl": "الوصل", "Shabab Al Ahli": "شباب الأهلي",
-    "Al Sadd": "السد", "Al Duhail": "الدحيل", "Al Rayyan": "الريان",
-    "Espérance": "الترجي", "Wydad Casablanca": "الوداد البيضاوي",
-    "Raja Casablanca": "الرجاء البيضاوي", "MC Alger": "المولودية الجزائرية"
+    /* الدوريات */
+    "English Premier League":"الدوري الإنجليزي الممتاز","Premier League":"الدوري الإنجليزي الممتاز",
+    "EFL Championship":"دوري البطولة الإنجليزية","Championship":"دوري البطولة الإنجليزية",
+    "FA Cup":"كأس إنجلترا","Carabao Cup":"كأس الرابطة الإنجليزية","League Cup":"كأس الرابطة الإنجليزية",
+    "Egypt Premier League":"الدوري المصري الممتاز","Egyptian Premier League":"الدوري المصري الممتاز",
+    "Egypt Cup":"كأس مصر","Egypt Second Division":"دوري الدرجة الثانية المصري",
+    "Iraq Stars League":"دوري نجوم العراق","Iraqi Premier League":"دوري نجوم العراق",
+    "Iraq FA Cup":"كأس العراق",
+    "Saudi Pro League":"دوري روشن السعودي","Saudi Professional League":"دوري روشن السعودي",
+    "Saudi King Cup":"كأس خادم الحرمين الشريفين","King Cup":"كأس خادم الحرمين الشريفين",
+    "Saudi Super Cup":"كأس السوبر السعودي",
+    "La Liga":"الدوري الإسباني","LaLiga":"الدوري الإسباني","Copa del Rey":"كأس ملك إسبانيا",
+    "Segunda División":"دوري الدرجة الثانية الإسباني",
+    "Serie A":"الدوري الإيطالي","Serie B":"دوري الدرجة الثانية الإيطالي","Coppa Italia":"كأس إيطاليا",
+    "Bundesliga":"الدوري الألماني","2. Bundesliga":"دوري الدرجة الثانية الألماني","DFB Pokal":"كأس ألمانيا",
+    "Ligue 1":"الدوري الفرنسي","Ligue 2":"دوري الدرجة الثانية الفرنسي","Coupe de France":"كأس فرنسا",
+    "Champions League":"دوري أبطال أوروبا","UEFA Champions League":"دوري أبطال أوروبا",
+    "Europa League":"الدوري الأوروبي","UEFA Europa League":"الدوري الأوروبي",
+    "Conference League":"دوري المؤتمر الأوروبي","UEFA Europa Conference League":"دوري المؤتمر الأوروبي",
+    "UEFA Super Cup":"كأس السوبر الأوروبي","Nations League":"دوري الأمم الأوروبية",
+    "World Cup":"كأس العالم","FIFA World Cup":"كأس العالم","Club World Cup":"كأس العالم للأندية",
+    "Africa Cup of Nations":"كأس أمم أفريقيا","AFCON":"كأس أمم أفريقيا",
+    "CAF Champions League":"دوري أبطال أفريقيا","CAF Confederation Cup":"كأس الكونفدرالية الأفريقية",
+    "AFC Champions League":"دوري أبطال آسيا","AFC Asian Cup":"كأس آسيا",
+    "Arab Cup":"كأس العرب","Gulf Cup":"كأس الخليج",
+    "Eredivisie":"الدوري الهولندي","Primeira Liga":"الدوري البرتغالي","Liga Portugal":"الدوري البرتغالي",
+    "Süper Lig":"الدوري التركي","Super Lig":"الدوري التركي",
+    "Scottish Premiership":"الدوري الاسكتلندي","Russian Premier League":"الدوري الروسي",
+    "Ukrainian Premier League":"الدوري الأوكراني","Belgian Pro League":"الدوري البلجيكي",
+    "Swiss Super League":"الدوري السويسري","Austrian Bundesliga":"الدوري النمساوي",
+    "Greek Super League":"الدوري اليوناني","Danish Superliga":"الدوري الدنماركي",
+    "Allsvenskan":"الدوري السويدي","Eliteserien":"الدوري النرويجي",
+    "Botola Pro":"الدوري المغربي","Botola":"الدوري المغربي",
+    "Ligue 1 Algérie":"الدوري الجزائري","Algerian Ligue 1":"الدوري الجزائري",
+    "Tunisian Ligue 1":"الدوري التونسي","Ligue 1 Tunisia":"الدوري التونسي",
+    "UAE Pro League":"الدوري الإماراتي","Arabian Gulf League":"الدوري الإماراتي",
+    "Qatar Stars League":"دوري نجوم قطر","Kuwait Premier League":"الدوري الكويتي",
+    "Jordanian Pro League":"الدوري الأردني","Lebanese Premier League":"الدوري اللبناني",
+    "Syrian Premier League":"الدوري السوري","Omani League":"الدوري العماني",
+    "Bahraini Premier League":"الدوري البحريني","Yemeni League":"الدوري اليمني",
+    "Libyan Premier League":"الدوري الليبي","Sudanese Premier League":"الدوري السوداني",
+    "MLS":"الدوري الأمريكي","Liga MX":"الدوري المكسيكي","Brasileirão":"الدوري البرازيلي",
+    "Argentine Primera":"الدوري الأرجنتيني","J1 League":"الدوري الياباني","K League":"الدوري الكوري",
+    "Chinese Super League":"الدوري الصيني","A-League":"الدوري الأسترالي",
+    /* الفرق المصرية */
+    "Al Ahly":"الأهلي","Ahly":"الأهلي","Zamalek":"الزمالك","Pyramids":"بيراميدز","Pyramids FC":"بيراميدز",
+    "Ismaily":"الإسماعيلي","Al Masry":"المصري","ENPPI":"إنبي","Smouha":"سموحة",
+    "El Gouna":"الجونة","Future FC":"مودرن سبورت","Modern Sport":"مودرن سبورت","Modern Future":"مودرن سبورت",
+    "Ceramica Cleopatra":"سيراميكا كليوباترا","Al Ittihad Alexandria":"الاتحاد السكندري","Ittihad Alexandria":"الاتحاد السكندري",
+    "Al Mokawloon":"المقاولون العرب","Arab Contractors":"المقاولون العرب",
+    "Ghazl El Mahalla":"غزل المحلة","El Mahalla":"غزل المحلة",
+    "Pharco":"فاركو","National Bank":"البنك الأهلي","National Bank of Egypt":"البنك الأهلي",
+    "Tala'ea El Gaish":"طلائع الجيش","El Gaish":"طلائع الجيش",
+    "ZED FC":"زد","Zed":"زد","Baladiyat El Mahalla":"بلدية المحلة",
+    "Al Dakhleya":"الداخلية","Dakhleya":"الداخلية","Aswan":"أسوان","El Entag El Harby":"الإنتاج الحربي",
+    /* الفرق السعودية */
+    "Al Nassr":"النصر السعودي","Al Hilal":"الهلال السعودي","Al Ittihad":"الاتحاد السعودي",
+    "Al Ahli Saudi":"الأهلي السعودي","Al Ahli SC":"الأهلي السعودي","Al Shabab":"الشباب السعودي",
+    "Al Ettifaq":"الاتفاق","Al Taawoun":"التعاون","Al Fateh":"الفتح","Al Fayha":"الفيحاء",
+    "Al Khaleej":"الخليج","Al Wehda":"الوحدة السعودي","Al Tai":"الطائي","Al Riyadh":"الرياض",
+    "Al Raed":"الرائد","Al Hazem":"الحزم","Al Okhdood":"الأخدود","Al Kholood":"الخلود",
+    "Damac":"ضمك","Al Qadsiah":"القادسية","Al Orobah":"العروبة","Al Najma":"النجمة",
+    /* الفرق العراقية */
+    "Al Shorta":"الشرطة العراقي","Al Zawraa":"الزوراء","Al Quwa Al Jawiya":"القوة الجوية",
+    "Al Talaba":"الطلبة","Erbil":"أربيل","Duhok":"دهوك","Mosul FC":"الموصل",
+    "Al Naft":"النفط","Naft Al Wasat":"نفط الوسط","Al Minaa":"الميناء","Karbala":"كربلاء",
+    /* إنجلترا */
+    "Aston Villa":"أستون فيلا","Liverpool":"ليفربول",
+    "Manchester United":"مانشستر يونايتد","Man United":"مانشستر يونايتد","Man Utd":"مانشستر يونايتد",
+    "Manchester City":"مانشستر سيتي","Man City":"مانشستر سيتي",
+    "Arsenal":"آرسنال","Chelsea":"تشيلسي","Tottenham":"توتنهام","Tottenham Hotspur":"توتنهام",
+    "Newcastle":"نيوكاسل","Newcastle United":"نيوكاسل","Brighton":"برايتون","West Ham":"وست هام",
+    "Everton":"إيفرتون","Fulham":"فولهام","Crystal Palace":"كريستال بالاس",
+    "Wolves":"وولفرهامبتون","Wolverhampton":"وولفرهامبتون","Nottingham Forest":"نوتنغهام فورست",
+    "Leicester City":"ليستر سيتي","Leicester":"ليستر سيتي","Southampton":"ساوثهامبتون",
+    "Bournemouth":"بورنموث","Brentford":"برينتفورد","Ipswich Town":"إيبسويتش تاون","Ipswich":"إيبسويتش تاون",
+    "Leeds United":"ليدز يونايتد","Leeds":"ليدز يونايتد","Burnley":"بيرنلي","Sunderland":"سندرلاند",
+    "Norwich City":"نورويتش سيتي","Watford":"واتفورد","Middlesbrough":"ميدلزبره",
+    /* إسبانيا */
+    "Real Madrid":"ريال مدريد","Barcelona":"برشلونة","Atletico Madrid":"أتلتيكو مدريد",
+    "Sevilla":"إشبيلية","Real Betis":"ريال بيتيس","Real Sociedad":"ريال سوسيداد",
+    "Valencia":"فالنسيا","Villarreal":"فياريال","Athletic Bilbao":"أتلتيك بلباو","Athletic Club":"أتلتيك بلباو",
+    "Getafe":"خيتافي","Osasuna":"أوساسونا","Celta Vigo":"سيلتا فيغو","Rayo Vallecano":"رايو فايكانو",
+    "Mallorca":"مايوركا","Girona":"جيرونا","Alaves":"ألافيس","Las Palmas":"لاس بالماس",
+    "Espanyol":"إسبانيول","Leganes":"ليغانيس","Valladolid":"بلد الوليد",
+    /* ألمانيا */
+    "Bayern Munich":"بايرن ميونخ","Bayern":"بايرن ميونخ","Borussia Dortmund":"بوروسيا دورتموند",
+    "Dortmund":"بوروسيا دورتموند","RB Leipzig":"لايبزيغ","Bayer Leverkusen":"باير ليفركوزن",
+    "Leverkusen":"باير ليفركوزن","Eintracht Frankfurt":"آينتراخت فرانكفورت","Frankfurt":"آينتراخت فرانكفورت",
+    "Stuttgart":"شتوتغارت","Wolfsburg":"فولفسبورغ","Borussia Monchengladbach":"بوروسيا مونشنغلادباخ",
+    "Werder Bremen":"فيردر بريمن","Freiburg":"فرايبورغ","Hoffenheim":"هوفنهايم",
+    "Union Berlin":"يونيون برلين","Mainz":"ماينز","Augsburg":"أوغسبورغ",
+    /* إيطاليا */
+    "Juventus":"يوفنتوس","Inter Milan":"إنتر ميلان","Inter":"إنتر ميلان","AC Milan":"ميلان","Milan":"ميلان",
+    "Napoli":"نابولي","Roma":"روما","AS Roma":"روما","Lazio":"لاتسيو",
+    "Atalanta":"أتالانتا","Fiorentina":"فيورنتينا","Bologna":"بولونيا","Torino":"تورينو",
+    "Udinese":"أودينيزي","Genoa":"جنوى","Sampdoria":"سامبدوريا","Sassuolo":"ساسولو",
+    /* فرنسا */
+    "PSG":"باريس سان جيرمان","Paris Saint-Germain":"باريس سان جيرمان",
+    "Marseille":"مارسيليا","Lyon":"ليون","Monaco":"موناكو","Lille":"ليل",
+    "Nice":"نيس","Rennes":"رين","Lens":"لانس","Nantes":"نانت",
+    /* أوروبا */
+    "Benfica":"بنفيكا","Porto":"بورتو","Sporting CP":"سبورتينغ لشبونة","Sporting Lisbon":"سبورتينغ لشبونة",
+    "Ajax":"أياكس","PSV":"آيندهوفن","PSV Eindhoven":"آيندهوفن","Feyenoord":"فينورد",
+    "Celtic":"سلتيك","Rangers":"رينجرز","Galatasaray":"غلطة سراي","Fenerbahce":"فنربخشة",
+    "Besiktas":"بشكتاش","Trabzonspor":"طرابزون سبور",
+    /* آسيا */
+    "Al Ain":"العين","Al Wasl":"الوصل","Shabab Al Ahli":"شباب الأهلي",
+    "Al Sadd":"السد","Al Duhail":"الدحيل","Al Rayyan":"الريان",
+    "Al Arabi":"العربي القطري","Qatar SC":"قطر","Umm Salal":"أم صلال",
+    "Al Kuwait":"الكويت","Al Qadsia":"القادسية الكويتي","Kuwait SC":"الكويت",
+    "Al Faisaly":"الفيصلي","Al Wehdat":"الوحدات","Al Faisaly Jordan":"الفيصلي الأردني",
+    /* أفريقيا */
+    "Espérance":"الترجي","Esperance":"الترجي","Espérance de Tunis":"الترجي التونسي",
+    "Wydad Casablanca":"الوداد البيضاوي","Wydad":"الوداد البيضاوي",
+    "Raja Casablanca":"الرجاء البيضاوي","Raja":"الرجاء البيضاوي",
+    "MC Alger":"المولودية الجزائرية","MCAlgiers":"المولودية الجزائرية",
+    "CR Belouizdad":"شباب بلوزداد","USM Alger":"اتحاد الجزائر",
+    "Etoile du Sahel":"النجم الساحلي","CS Sfaxien":"النادي الصفاقسي","Club Africain":"النادي الأفريقي",
+    "Al Merrikh":"المريخ","Al Hilal Omdurman":"الهلال السوداني",
+    "TP Mazembe":"تي بي مازيمبي","Mamelodi Sundowns":"صن داونز","Kaizer Chiefs":"كايزر تشيفز",
+    /* أمريكا */
+    "Inter Miami":"إنتر ميامي","LA Galaxy":"لوس أنجلوس غالاكسي","LAFC":"لوس أنجلوس",
+    "Club America":"أمريكا","Chivas":"تشيفاس","Tigres":"تيغريس","Monterrey":"مونتيري",
+    "Flamengo":"فلامنغو","Palmeiras":"بالميراس","Santos":"سانتوس","Corinthians":"كورينثيانز",
+    "Boca Juniors":"بوكا جونيورز","River Plate":"ريفر بليت"
   };
   const D = new Map(Object.entries(T).map(([k,v])=>[k.toLowerCase().trim().replace(/\s+/g,' '),v]));
 
   window.translateTeam = function(name){
     if(!name) return name;
-    const key = String(name).trim().replace(/\s+/g,' ').toLowerCase();
+    const raw = String(name).trim().replace(/\s+/g,' ');
+    const key = raw.toLowerCase();
     if(D.has(key)) return D.get(key);
-    const stripped = key.replace(/\b(fc|sc|club|cf|ac)\b/g,'').trim().replace(/\s+/g,' ');
+    const stripped = key.replace(/\b(fc|sc|club|cf|ac|afc|cd|ca|sv|ssc|as|rc)\b/g,'').trim().replace(/\s+/g,' ');
     if(D.has(stripped)) return D.get(stripped);
     for(const [k,v] of D){
       if(k.length > 3 && (key.startsWith(k+' ') || key.endsWith(' '+k) || key === k)) return v;
     }
-    return name;
+    // ترجمة جزئية: كلمة بكلمة
+    const words = raw.split(' ');
+    let changed = false;
+    const translated = words.map(w => {
+      const wl = w.toLowerCase().replace(/[^a-z\u0600-\u06FF]/g,'');
+      if(D.has(wl)){ changed = true; return D.get(wl); }
+      return w;
+    }).join(' ');
+    return changed ? translated : raw;
   };
   window.translateLeague = window.translateTeam;
 
@@ -488,7 +596,8 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   <div class="controls">
     <div class="tabs">
       <button class="tab active" data-status="live"><span class="dot"></span>مباشر</button>
-      <button class="tab" data-status="vs"><span class="dot"></span>قادمة</button>
+      <button class="tab" data-status="vs"><span class="dot"></span>اليوم</button>
+      <button class="tab" data-status="tomorrow"><span class="dot"></span>غداً</button>
       <button class="tab" data-status="ended"><span class="dot"></span>منتهية</button>
       <button class="tab" data-status=""><span class="dot"></span>الكل</button>
     </div>
@@ -507,17 +616,11 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
     <div class="line"></div>
   </div>
 
-  <div class="matches-grid" id="matchesGrid">
+  <div id="matchesContainer">
     <div class="loader-wrap">
       <div class="loader"></div>
       <div class="loader-text">جارٍ جلب المباريات...</div>
     </div>
-  </div>
-
-  <div class="pagination" id="pagination" style="display:none">
-    <button class="page-btn" id="prevBtn">← السابق</button>
-    <div class="page-info" id="pageInfo">صفحة 1</div>
-    <button class="page-btn" id="nextBtn">التالي →</button>
   </div>
 
   <!-- ===== قسم الأخبار أسفل الصفحة ===== -->
@@ -553,7 +656,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   </div>
 
   <div class="stream-layout">
-    <!-- ⭐ السيرفرات فوق الفيديو -->
     <aside class="servers-panel">
       <div class="servers-list" id="serversList"></div>
     </aside>
@@ -615,7 +717,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db  = getDatabase(app);
 
-/* ==================== الإعدادات الداخلية (غير ظاهرة للمستخدم) ==================== */
 const CONFIG = {
   API_KEY : 'f21513f461mshbb73f8a3498b762p1c3613jsnf7e9a449c881',
   API_HOST: 'football-live-streaming-api.p.rapidapi.com',
@@ -649,15 +750,12 @@ const state = {
   matchoraIndex  : {},
   apiMatches     : [],
   endedPersisted : {},
-  newsPosts      : []
+  newsPosts      : [],
+  countdownTimers: []
 };
 
 const $ = id => document.getElementById(id);
-const grid            = $('matchesGrid');
-const pagination      = $('pagination');
-const prevBtn         = $('prevBtn');
-const nextBtn         = $('nextBtn');
-const pageInfo        = $('pageInfo');
+const container       = $('matchesContainer');
 const video           = $('videoPlayer');
 const playerMsg       = $('playerMsg');
 const serversList     = $('serversList');
@@ -675,7 +773,7 @@ function formatDate(ts){
   if(!ts) return '';
   const d = new Date(Number(ts) * 1000);
   if(isNaN(d.getTime())) return '';
-  return d.toLocaleDateString('ar-EG', {day:'2-digit', month:'short'});
+  return d.toLocaleDateString('ar-EG', {weekday:'short', day:'2-digit', month:'short'});
 }
 function normalizeStatus(s){
   const st = String(s || '').toLowerCase().trim();
@@ -720,45 +818,40 @@ function findMatchingKey(homeName, awayName){
   return state.matchoraIndex[`${hNorm}__${aNorm}`] || state.matchoraIndex[`${aNorm}__${hNorm}`] || null;
 }
 
-/* ==================== ⭐ فلترة التاريخ: اليوم + غد + أمس ==================== */
-function startOfDay(d){
-  const x = new Date(d);
-  x.setHours(0,0,0,0);
-  return x;
-}
-function isWithinWindow(matchTime){
-  if(!matchTime) return true; // بدون وقت → نعرضه
-  const d = new Date(Number(matchTime) * 1000);
-  if(isNaN(d.getTime())) return true;
+/* ==================== نطاق التاريخ ==================== */
+function startOfDay(d){ const x = new Date(d); x.setHours(0,0,0,0); return x; }
+function endOfDay(d){ const x = new Date(d); x.setHours(23,59,59,999); return x; }
+function dayDiff(ts){
+  // يعيد: -1 أمس، 0 اليوم، 1 غد، 2 بعد غد، -2 قبل أمس
+  const d = new Date(Number(ts) * 1000);
+  if(isNaN(d.getTime())) return 99;
   const today = startOfDay(new Date());
-  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
-  const tomorrow  = new Date(today); tomorrow.setDate(today.getDate() + 1);
-  const endOfTomorrow = new Date(tomorrow); endOfTomorrow.setHours(23,59,59,999);
-  const startOfYesterday = new Date(yesterday); startOfYesterday.setHours(0,0,0,0);
-  return d >= startOfYesterday && d <= endOfTomorrow;
+  const target = startOfDay(d);
+  return Math.round((target - today) / 86400000);
+}
+function isInWindow(ts){
+  if(!ts) return true;
+  const diff = dayDiff(ts);
+  return diff >= -1 && diff <= 1;
 }
 
-/* ==================== Firebase Listeners ==================== */
+/* ==================== Firebase ==================== */
 function bindFirebase(){
   onValue(ref(db, 'settings'), snap => {
     state.fbSettings = snap.val() || {};
     applySettings();
   });
-
   onValue(ref(db, 'matches'), snap => {
     state.fbMatches = snap.val() || {};
     mergeStoredMatches();
     applyFiltersAndRender();
   });
-
   onValue(ref(db, 'servers'), snap => {
     state.fbServers = snap.val() || {};
     mergeStoredMatches();
     if(state.currentMatch) refreshServersPanel();
     applyFiltersAndRender();
   });
-
-  // ⭐ الأخبار من Firebase
   onValue(ref(db, 'news'), snap => {
     state.fbNews = snap.val() || {};
     buildNewsPosts();
@@ -768,10 +861,9 @@ function bindFirebase(){
 
 /* ==================== Merge ==================== */
 function mergeStoredMatches(){
-  const merged = [];
-  const seenKeys = new Set();
+  const mergedMap = new Map();
 
-  // 1) Firebase أولاً
+  // 1) Firebase
   Object.entries(state.fbMatches || {}).forEach(([k, fb]) => {
     if(!fb || typeof fb !== 'object') return;
     const homeName = String(fb.homeName || fb.home_team_name || '').trim();
@@ -779,11 +871,11 @@ function mergeStoredMatches(){
     if(!homeName || !awayName) return;
     if(homeName === '؟' || awayName === '؟') return;
 
-    if(seenKeys.has(k)) return;
-    seenKeys.add(k);
+    const id = String(k);
+    if(mergedMap.has(id)) return;
 
-    merged.push({
-      id: k,
+    mergedMap.set(id, {
+      id,
       home_team_name: homeName,
       away_team_name: awayName,
       home_team_logo: fb.homeLogo || fb.home_team_logo || '',
@@ -800,8 +892,8 @@ function mergeStoredMatches(){
       customHeaderImage: fb.customHeaderImage || '',
       customHeaderText: fb.customHeaderText || '',
       _visible: fb.visible !== false,
-      _fbKey: k,
-      _fbServers: state.fbServers[k] || null,
+      _fbKey: id,
+      _fbServers: state.fbServers[id] || null,
       _fromFB: true
     });
   });
@@ -813,20 +905,19 @@ function mergeStoredMatches(){
     if(!homeName || !awayName) return;
 
     const k = matchKey(am);
-    if(seenKeys.has(k)){
-      const existing = merged.find(m => matchKey(m) === k || m._fbKey === k);
-      if(existing && Array.isArray(am.servers)){
+    if(mergedMap.has(k)){
+      const existing = mergedMap.get(k);
+      if(Array.isArray(am.servers)){
         existing.servers = [...(existing.servers || []), ...am.servers];
       }
       return;
     }
-    seenKeys.add(k);
-    merged.push({ ...am, _visible: true, _fromAPI: true });
+    mergedMap.set(k, { ...am, id: k, _visible: true, _fromAPI: true });
   });
 
-  // 3) تطبيق تعديلات Firebase
-  merged.forEach(m => {
-    const k = m._fbKey || matchKey(m);
+  // 3) تعديلات Firebase + دمج Matchora
+  const merged = [];
+  mergedMap.forEach((m, k) => {
     const fb = state.fbMatches[k];
     if(fb){
       if(fb.homeName) m.home_team_name = fb.homeName;
@@ -858,9 +949,10 @@ function mergeStoredMatches(){
     } else {
       m._matchoraServers = m._matchoraServers || [];
     }
+    merged.push(m);
   });
 
-  // 4) ترتيب: trending ثم order (من Firebase) — كما رتّب المنشئ
+  // 4) ترتيب
   merged.sort((a, b) => {
     const ta = a.trending ?? 9999;
     const tb = b.trending ?? 9999;
@@ -871,10 +963,9 @@ function mergeStoredMatches(){
   state.allMatches = merged;
 }
 
-/* ==================== ⭐ Settings ==================== */
+/* ==================== Settings ==================== */
 function applySettings(){
   const s = state.fbSettings || {};
-
   if(s.maintenance === true || s.maintenance === 'true'){
     if(!document.getElementById('maintenanceOverlay')){
       const overlay = document.createElement('div');
@@ -897,7 +988,6 @@ function applySettings(){
     if(overlay) overlay.remove();
   }
 
-  // الشعار
   const logoBall = $('logoBall');
   if(logoBall){
     if(s.siteLogo){
@@ -907,7 +997,6 @@ function applySettings(){
     }
   }
 
-  // ⭐ الإعلان — صورة بعرض احترافي بدون كلمات "المزيد"
   const ad = s.ad || {};
   const banner = $('adBanner');
   if(banner){
@@ -938,8 +1027,8 @@ async function fetchMatches(){
 
   const params = new URLSearchParams();
   params.set('page', state.page);
-  if(state.status) params.set('status', state.status);
-  if(state.date)   params.set('date', state.date);
+  if(state.status && state.status !== 'tomorrow') params.set('status', state.status);
+  if(state.date) params.set('date', state.date);
 
   const url = `${CONFIG.BASE_URL}/matches?${params.toString()}`;
 
@@ -961,39 +1050,31 @@ async function fetchMatches(){
   }catch(err){
     console.error(err);
     if(!state.allMatches.length){
-      grid.innerHTML = `
-        <div class="empty">
+      container.innerHTML = `
+        <div class="matches-grid"><div class="empty">
           <span class="icon">⚠️</span>
           <h3>تعذّر جلب المباريات</h3>
           <p>${escapeHtml(err.message || 'حدث خطأ')}</p>
           <button onclick="window._fetchMatches()" style="margin-top:14px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#04120a;border:none;padding:10px 22px;border-radius:10px;font-family:inherit;font-weight:900;cursor:pointer">🔄 إعادة المحاولة</button>
-        </div>`;
-      pagination.style.display = 'none';
+        </div></div>`;
     }
   }finally{
     state.loading = false;
   }
 }
 
-/* ==================== Fetch Matchora ==================== */
+/* ==================== Matchora ==================== */
 async function fetchMatchoraServers(){
   try {
-    const res = await fetch(MATCHORA.BASE + '/', {
-      method: 'GET',
-      headers: { 'Accept': 'text/html' }
-    });
+    const res = await fetch(MATCHORA.BASE + '/', { method:'GET', headers:{'Accept':'text/html'} });
     if(res.ok){
       const html = await res.text();
       const parsed = parseMatchoraHTML(html);
       if(parsed.length) mergeMatchoraData(parsed);
     }
   } catch(e){}
-
   try {
-    const apiRes = await fetch(MATCHORA.BASE + '/api/matches', {
-      method: 'GET',
-      headers: { 'Accept': 'application/json' }
-    });
+    const apiRes = await fetch(MATCHORA.BASE + '/api/matches', { method:'GET', headers:{'Accept':'application/json'} });
     if(apiRes.ok){
       const json = await apiRes.json();
       if(Array.isArray(json.matches)) mergeMatchoraData(json.matches);
@@ -1001,7 +1082,6 @@ async function fetchMatchoraServers(){
     }
   } catch(e){}
 }
-
 function parseMatchoraHTML(html){
   const matches = [];
   try {
@@ -1018,32 +1098,21 @@ function parseMatchoraHTML(html){
   } catch(e){}
   return matches;
 }
-
 function mergeMatchoraData(matches){
   if(!Array.isArray(matches) || !matches.length) return;
   let updated = 0;
-
   matches.forEach(mo => {
     if(!mo || !mo.id) return;
     if(!mo.home || !mo.away) return;
-
-    const key = matchKey({
-      home_team_name: mo.home,
-      away_team_name: mo.away,
-      match_time: mo.kickoff
-    });
-
+    const key = matchKey({ home_team_name: mo.home, away_team_name: mo.away, match_time: mo.kickoff });
     const hNorm = normalizeTeamName(mo.home);
     const aNorm = normalizeTeamName(mo.away);
     state.matchoraIndex[`${hNorm}__${aNorm}`] = key;
     state.matchoraIndex[`${aNorm}__${hNorm}`] = key;
-
     const channels = Array.isArray(mo.channels) ? mo.channels : [];
     if(channels.length){
       const prev = state.matchoraCache[key] || [];
-      const prevById = {};
-      prev.forEach(s => prevById[s.sid] = s);
-
+      const prevById = {}; prev.forEach(s => prevById[s.sid] = s);
       const servers = channels.map((ch, idx) => {
         const sid = 'mo_' + ch.id;
         const prevS = prevById[sid];
@@ -1051,22 +1120,18 @@ function mergeMatchoraData(matches){
           sid,
           name: ch.name || `خادم ${idx+1}`,
           url: ch.embed_url || `${MATCHORA.BASE}/embed/channel/${ch.id}`,
-          type: 'direct',
-          embed: true,
-          country: ch.country || '',
-          quality: ch.quality || 'SD',
+          type: 'direct', embed: true,
+          country: ch.country || '', quality: ch.quality || 'SD',
           visible: prevS ? prevS.visible !== false : true,
           featured: prevS ? prevS.featured === true : false,
           order: prevS ? (prevS.order || idx + 1) : idx + 1,
           fromMatchora: true
         };
       });
-
       state.matchoraCache[key] = servers;
       updated++;
     }
   });
-
   if(updated > 0){
     mergeStoredMatches();
     applyFiltersAndRender();
@@ -1074,38 +1139,258 @@ function mergeMatchoraData(matches){
   }
 }
 
-/* ==================== ⭐ Filter & Render (مع فلترة التاريخ) ==================== */
+/* ==================== فلترة + تجميع + ترتيب ==================== */
+function clearCountdowns(){
+  state.countdownTimers.forEach(t => clearInterval(t));
+  state.countdownTimers = [];
+}
+
 function applyFiltersAndRender(){
-  // فلترة: مرئي + ضمن نطاق أمس/اليوم/غد
-  state.matches = state.allMatches.filter(m => {
+  // 1) فلترة أساسية
+  let list = state.allMatches.filter(m => {
     if(m._visible === false) return false;
-    if(!isWithinWindow(m.match_time)) return false;
+    if(!isInWindow(m.match_time)) return false;
     return true;
   });
+
+  // 2) فلترة حسب التبويب
+  const status = state.status;
+  if(status === 'live'){
+    list = list.filter(isLive);
+  } else if(status === 'ended'){
+    list = list.filter(isEnded);
+  } else if(status === 'vs'){
+    // "اليوم" = كل مباريات اليوم (مباشر + قادمة) — لكن المباشر فوق والقادمة تحت
+    list = list.filter(m => dayDiff(m.match_time) === 0);
+  } else if(status === 'tomorrow'){
+    list = list.filter(m => dayDiff(m.match_time) === 1);
+  }
+  // status === '' => الكل
+
+  state.matches = list;
   renderMatches();
-  renderPagination();
   updateStats();
 }
 
 function renderMatches(){
+  clearCountdowns();
+
   if(!state.matches.length){
-    grid.innerHTML = `
-      <div class="empty">
+    container.innerHTML = `
+      <div class="matches-grid"><div class="empty">
         <span class="icon">⚽</span>
         <h3>لا توجد مباريات مطابقة حالياً</h3>
         <p>جرّب تغيير الفلتر أو عد لاحقاً</p>
-      </div>`;
+      </div></div>`;
     return;
   }
 
-  grid.innerHTML = state.matches.map((m, i) => buildCard(m, i)).join('');
+  // ترتيب حسب التبويب
+  const status = state.status;
+  let groups = [];
 
-  grid.querySelectorAll('.watch-btn').forEach(btn => {
+  if(status === 'live'){
+    groups = [{ title:'🔴 مباشر الآن', cls:'is-live', items: state.matches }];
+  } else if(status === 'ended'){
+    groups = [{ title:'✓ المباريات المنتهية', cls:'', items: state.matches }];
+  } else if(status === 'vs'){
+    // اليوم: مباشر فوق + قادمة تحت
+    const liveToday = state.matches.filter(isLive);
+    const upcomingToday = state.matches.filter(isUpcoming).sort((a,b)=> (a.match_time||0) - (b.match_time||0));
+    const endedToday = state.matches.filter(isEnded).sort((a,b)=> (b.match_time||0) - (a.match_time||0));
+    if(liveToday.length) groups.push({ title:'🔴 مباشر الآن', cls:'is-live', items: liveToday });
+    if(upcomingToday.length) groups.push({ title:'⏰ مباريات اليوم — لم تبدأ بعد', cls:'is-soon', items: upcomingToday });
+    if(endedToday.length) groups.push({ title:'✓ منتهية اليوم', cls:'', items: endedToday });
+  } else if(status === 'tomorrow'){
+    const sorted = [...state.matches].sort((a,b)=> (a.match_time||0) - (b.match_time||0));
+    groups = [{ title:'⏰ مباريات الغد', cls:'is-soon', items: sorted }];
+  } else {
+    // الكل: تجميع حسب اليوم
+    const liveAll = state.matches.filter(isLive);
+    const tomorrowUpcoming = state.matches.filter(m => isUpcoming(m) && dayDiff(m.match_time) === 1).sort((a,b)=> (a.match_time||0) - (b.match_time||0));
+    const todayUpcoming = state.matches.filter(m => isUpcoming(m) && dayDiff(m.match_time) === 0).sort((a,b)=> (a.match_time||0) - (b.match_time||0));
+    const todayEnded = state.matches.filter(m => isEnded(m) && dayDiff(m.match_time) === 0).sort((a,b)=> (b.match_time||0) - (a.match_time||0));
+    const yesterdayEnded = state.matches.filter(m => isEnded(m) && dayDiff(m.match_time) === -1).sort((a,b)=> (b.match_time||0) - (a.match_time||0));
+    if(liveAll.length) groups.push({ title:'🔴 مباشر الآن', cls:'is-live', items: liveAll });
+    if(todayUpcoming.length) groups.push({ title:'⏰ مباريات اليوم — قادمة', cls:'is-soon', items: todayUpcoming });
+    if(tomorrowUpcoming.length) groups.push({ title:'📅 مباريات الغد', cls:'is-soon', items: tomorrowUpcoming });
+    if(todayEnded.length) groups.push({ title:'✓ منتهية اليوم', cls:'', items: todayEnded });
+    if(yesterdayEnded.length) groups.push({ title:'✓ منتهية أمس', cls:'', items: yesterdayEnded });
+  }
+
+  // بناء HTML
+  let html = '';
+  groups.forEach((g, gi) => {
+    if(!g.items.length) return;
+    html += `
+      <div class="day-group">
+        <div class="day-group-head">
+          <div class="day-group-title ${g.cls}">
+            <span>${g.title}</span>
+            <span class="cnt">${g.items.length}</span>
+          </div>
+          <div class="line"></div>
+        </div>
+        <div class="matches-grid" data-grid="${gi}">
+          ${g.items.map((m, i) => buildCard(m, gi, i)).join('')}
+        </div>
+      </div>`;
+  });
+  container.innerHTML = html;
+
+  // ربط زر المشاهدة
+  container.querySelectorAll('.watch-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.idx);
-      openStreamPage(state.matches[idx]);
+      const key = btn.dataset.key;
+      const match = state.allMatches.find(m => (m._fbKey || matchKey(m)) === key);
+      if(match) openStreamPage(match);
     });
   });
+
+  // ⭐ تشغيل العدادات التنازلية
+  startCountdowns();
+}
+
+/* ⭐ بناء بطاقة المباراة */
+function buildCard(m, groupIdx, i){
+  const st = statusLabel(m.match_status || m.status);
+  const live = isLive(m);
+  const ended = isEnded(m);
+  const upcoming = isUpcoming(m);
+  const key = m._fbKey || matchKey(m);
+
+  const homeScore = m.homeTeamScore ?? m.homeScore ?? '';
+  const awayScore = m.awayTeamScore ?? m.awayScore ?? '';
+  const visibleServers = getVisibleServers(m);
+  const serversCount = visibleServers.length;
+
+  const homeName = window.translateTeam(m.home_team_name) || 'الفريق المضيف';
+  const awayName = window.translateTeam(m.away_team_name) || 'الفريق الضيف';
+  const leagueName = window.translateLeague(m.league_name) || 'دوري';
+
+  // الساعة/النتيجة/العداد
+  let centerHTML;
+  if(upcoming){
+    const ts = Number(m.match_time) * 1000;
+    centerHTML = `
+      <div class="big-time">
+        <div class="clock">${formatTime(m.match_time)}</div>
+        <div class="date">📅 ${formatDate(m.match_time)}</div>
+      </div>
+      <div class="countdown" data-cd-target="${ts}"></div>
+      <div class="vs-label" style="margin-top:6px">VS</div>`;
+  } else if(ended){
+    centerHTML = `
+      <div class="score">
+        <span class="num">${escapeHtml(homeScore === '' ? '-' : homeScore)}</span>
+        <span class="sep">-</span>
+        <span class="num">${escapeHtml(awayScore === '' ? '-' : awayScore)}</span>
+      </div>
+      <div class="big-time">
+        <div class="clock">${formatTime(m.match_time)}</div>
+        <div class="date">📅 ${formatDate(m.match_time)}</div>
+      </div>`;
+  } else {
+    // مباشر
+    centerHTML = `
+      <div class="score">
+        <span class="num">${escapeHtml(homeScore === '' ? '-' : homeScore)}</span>
+        <span class="sep">-</span>
+        <span class="num">${escapeHtml(awayScore === '' ? '-' : awayScore)}</span>
+      </div>
+      <div class="big-time">
+        <div class="clock">${formatTime(m.match_time)}</div>
+        <div class="date">📅 ${formatDate(m.match_time)}</div>
+      </div>`;
+  }
+
+  const cardClass = live ? 'live' : ended ? 'ended' : upcoming ? 'upcoming' : '';
+  const trendingBadge = m.trending != null
+    ? `<span class="trending-badge">🔥 #${m.trending}</span>`
+    : '';
+  const endedLabel = ended ? 'منتهية' : st.text;
+
+  return `
+    <div class="match-card ${cardClass}" data-match-key="${escapeHtml(key)}" style="animation-delay:${i*0.03}s">
+      <div class="match-header">
+        <div class="league">
+          ${m.league_logo ? `<img src="${escapeHtml(m.league_logo)}" alt="" onerror="this.style.display='none'">` : ''}
+          <span class="league-name">${escapeHtml(leagueName)}</span>
+        </div>
+        <div class="header-badges">
+          ${trendingBadge}
+          <div class="status-badge ${st.cls}">${endedLabel}</div>
+        </div>
+      </div>
+
+      <div class="match-body">
+        <div class="team">
+          <div class="team-logo-wrap">
+            ${m.home_team_logo
+              ? `<img class="team-logo" src="${escapeHtml(m.home_team_logo)}" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23555%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3C/svg%3E'">`
+              : `<div class="team-logo" style="opacity:.3"></div>`}
+          </div>
+          <div class="team-name">${escapeHtml(homeName)}</div>
+        </div>
+
+        <div class="score-box">
+          ${centerHTML}
+        </div>
+
+        <div class="team">
+          <div class="team-logo-wrap">
+            ${m.away_team_logo
+              ? `<img class="team-logo" src="${escapeHtml(m.away_team_logo)}" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23555%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3C/svg%3E'">`
+              : `<div class="team-logo" style="opacity:.3"></div>`}
+          </div>
+          <div class="team-name">${escapeHtml(awayName)}</div>
+        </div>
+      </div>
+
+      <div class="match-footer">
+        <div class="servers-count">📺 <span class="num">${serversCount}</span> خادم بث</div>
+        <button class="watch-btn" ${serversCount ? '' : 'disabled'} data-key="${escapeHtml(key)}">
+          ▶ مشاهدة
+        </button>
+      </div>
+    </div>`;
+}
+
+/* ⭐ العدادات التنازلية */
+function startCountdowns(){
+  const cds = container.querySelectorAll('.countdown');
+  if(!cds.length) return;
+
+  const tick = () => {
+    const now = Date.now();
+    cds.forEach(el => {
+      const target = Number(el.dataset.cdTarget);
+      if(!target) return;
+      const diff = target - now;
+      if(diff <= 0){
+        el.innerHTML = `<div class="cd-box" style="border-color:rgba(255,61,87,.45)"><div class="cd-num" style="color:#ff8a9b">بدأت</div></div>`;
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      const parts = [];
+      if(d > 0) parts.push(`<div class="cd-box"><div class="cd-num">${d}</div><div class="cd-lbl">يوم</div></div>`);
+      parts.push(`<div class="cd-box"><div class="cd-num">${String(h).padStart(2,'0')}</div><div class="cd-lbl">ساعة</div></div>`);
+      parts.push(`<span class="cd-sep">:</span>`);
+      parts.push(`<div class="cd-box"><div class="cd-num">${String(m).padStart(2,'0')}</div><div class="cd-lbl">دقيقة</div></div>`);
+      parts.push(`<span class="cd-sep">:</span>`);
+      parts.push(`<div class="cd-box"><div class="cd-num">${String(s).padStart(2,'0')}</div><div class="cd-lbl">ثانية</div></div>`);
+
+      el.innerHTML = parts.join('');
+      el.classList.toggle('is-soon', diff < 3600000);
+    });
+  };
+  tick();
+  const timer = setInterval(tick, 1000);
+  state.countdownTimers.push(timer);
 }
 
 /* ==================== getVisibleServers ==================== */
@@ -1148,99 +1433,6 @@ function getVisibleServers(m){
   return list;
 }
 
-function buildCard(m, i){
-  const st = statusLabel(m.match_status || m.status);
-  const live = isLive(m);
-  const ended = isEnded(m);
-  const upcoming = isUpcoming(m);
-
-  const homeScore = m.homeTeamScore ?? m.homeScore ?? '';
-  const awayScore = m.awayTeamScore ?? m.awayScore ?? '';
-  const visibleServers = getVisibleServers(m);
-  const serversCount = visibleServers.length;
-
-  const homeName = window.translateTeam(m.home_team_name) || 'الفريق المضيف';
-  const awayName = window.translateTeam(m.away_team_name) || 'الفريق الضيف';
-  const leagueName = window.translateLeague(m.league_name) || 'دوري';
-
-  let scoreHTML;
-  if(upcoming || (homeScore === '' && awayScore === '')){
-    scoreHTML = `<div class="vs-label">VS</div>`;
-  } else {
-    scoreHTML = `
-      <div class="score">
-        <span class="num">${escapeHtml(homeScore === '' ? '-' : homeScore)}</span>
-        <span class="sep">-</span>
-        <span class="num">${escapeHtml(awayScore === '' ? '-' : awayScore)}</span>
-      </div>`;
-  }
-
-  const cardClass = live ? 'live' : ended ? 'ended' : upcoming ? 'upcoming' : '';
-  const trendingBadge = m.trending != null
-    ? `<span class="trending-badge">🔥 #${m.trending}</span>`
-    : '';
-
-  const endedLabel = ended ? 'منتهية' : st.text;
-
-  return `
-    <div class="match-card ${cardClass}" style="animation-delay:${i*0.03}s">
-      <div class="match-header">
-        <div class="league">
-          ${m.league_logo ? `<img src="${escapeHtml(m.league_logo)}" alt="" onerror="this.style.display='none'">` : ''}
-          <span class="league-name">${escapeHtml(leagueName)}</span>
-        </div>
-        <div class="header-badges">
-          ${trendingBadge}
-          <div class="status-badge ${st.cls}">${endedLabel}</div>
-        </div>
-      </div>
-
-      <div class="match-body">
-        <div class="team">
-          <div class="team-logo-wrap">
-            ${m.home_team_logo
-              ? `<img class="team-logo" src="${escapeHtml(m.home_team_logo)}" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23555%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3C/svg%3E'">`
-              : `<div class="team-logo" style="opacity:.3"></div>`}
-          </div>
-          <div class="team-name">${escapeHtml(homeName)}</div>
-        </div>
-
-        <div class="score-box">
-          ${scoreHTML}
-          <div class="match-time">📅 ${formatDate(m.match_time)} • ⏰ ${formatTime(m.match_time)}</div>
-        </div>
-
-        <div class="team">
-          <div class="team-logo-wrap">
-            ${m.away_team_logo
-              ? `<img class="team-logo" src="${escapeHtml(m.away_team_logo)}" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23555%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3C/svg%3E'">`
-              : `<div class="team-logo" style="opacity:.3"></div>`}
-          </div>
-          <div class="team-name">${escapeHtml(awayName)}</div>
-        </div>
-      </div>
-
-      <div class="match-footer">
-        <div class="servers-count">📺 <span class="num">${serversCount}</span> خادم بث</div>
-        <button class="watch-btn" ${serversCount ? '' : 'disabled'} data-idx="${i}">
-          ▶ مشاهدة
-        </button>
-      </div>
-    </div>`;
-}
-
-function renderPagination(){
-  const p = state.pagination;
-  if(!p || p.totalPages <= 1){
-    pagination.style.display = 'none';
-    return;
-  }
-  pagination.style.display = 'flex';
-  pageInfo.textContent = `صفحة ${p.page} من ${p.totalPages}`;
-  prevBtn.disabled = !p.hasPrev;
-  nextBtn.disabled = !p.hasNext;
-}
-
 function updateStats(){
   const total   = state.matches.length;
   const liveCnt = state.matches.filter(isLive).length;
@@ -1256,10 +1448,11 @@ function updateStats(){
     : '1';
 
   const titles = {
-    'live'  : '🔴 المباريات المباشرة',
-    'vs'    : '⏰ المباريات القادمة',
-    'ended' : '✓ المباريات المنتهية',
-    ''      : '⚽ جميع المباريات'
+    'live'      : '🔴 المباريات المباشرة',
+    'vs'        : '📅 مباريات اليوم',
+    'tomorrow'  : '📅 مباريات الغد',
+    'ended'     : '✓ المباريات المنتهية',
+    ''          : '⚽ جميع المباريات'
   };
   sectionTitle.innerHTML = `${titles[state.status] || '⚽ المباريات'} <span class="badge" id="sectionCount">${total}</span>`;
 }
@@ -1314,7 +1507,6 @@ function openStreamPage(match){
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
-/* ⭐ السيرفرات كأزرار احترافية فوق الفيديو */
 function refreshServersPanel(){
   const match = state.currentMatch;
   if(!match) return;
@@ -1358,6 +1550,15 @@ function refreshServersPanel(){
     });
   });
 
+  // إذا كان هناك خادم نشط حالياً احتفظ به
+  if(state.currentServer){
+    const activeIdx = allServers.findIndex(s => s.url === state.currentServer.url);
+    if(activeIdx >= 0){
+      serverEls[activeIdx]?.classList.add('active');
+      return;
+    }
+  }
+
   const featuredIdx = allServers.findIndex(s => s.featured);
   const startIdx = featuredIdx >= 0 ? featuredIdx : 0;
   playServer(allServers[startIdx], serverEls[startIdx]);
@@ -1379,15 +1580,12 @@ function stopPlayer(){
     video.removeAttribute('src');
     video.load();
   }catch(e){}
-
-  const container = $('playerContainer');
-  const oldIframe = container.querySelector('iframe');
+  const pc = $('playerContainer');
+  const oldIframe = pc.querySelector('iframe');
   if(oldIframe) oldIframe.remove();
-
   video.style.display = 'block';
 }
 
-/* ⭐ تشغيل الخادم — بدون إظهار أي رابط للمستخدم */
 function playServer(server, el){
   if(!server || !server.url){
     playerMsg.style.display = 'flex';
@@ -1406,17 +1604,16 @@ function playServer(server, el){
   if(server.embed){
     playerMsg.style.display = 'none';
     video.style.display = 'none';
-    const container = $('playerContainer');
+    const pc = $('playerContainer');
     const iframe = document.createElement('iframe');
     iframe.src = url;
     iframe.allowFullscreen = true;
     iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
     iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
     iframe.style.cssText = 'width:100%;height:100%;border:0;background:#000';
-    container.appendChild(iframe);
+    pc.appendChild(iframe);
     return;
   }
-
   if(type === 'drm'){
     playerMsg.style.display = 'flex';
     playerMsg.innerHTML = `<div class="big">🔐</div>
@@ -1435,7 +1632,6 @@ function playServer(server, el){
   tryPlay(url);
 }
 
-/* ⭐ محاولة التشغيل — عند الفشل رسالة بدون أي رابط */
 function tryPlay(url){
   playerMsg.style.display = 'none';
   const isM3U8 = /\.m3u8(\?|$)/i.test(url) || url.includes('m3u8');
@@ -1483,7 +1679,36 @@ function tryPlay(url){
   }
 }
 
-/* ==================== ⭐ قسم الأخبار ==================== */
+/* ==================== حفظ المنتهيات ==================== */
+async function persistEndedMatches(){
+  const ended = state.allMatches.filter(isEnded);
+  if(!ended.length) return;
+  const updates = {};
+  let added = 0;
+
+  for(const m of ended){
+    const k = m._fbKey || matchKey(m);
+    if(state.endedPersisted[k]) continue;
+    if(state.fbMatches[k]){ state.endedPersisted[k] = true; continue; }
+    updates[`matches/${k}`] = {
+      homeName: m.home_team_name, awayName: m.away_team_name,
+      homeLogo: m.home_team_logo || '', awayLogo: m.away_team_logo || '',
+      leagueName: m.league_name, leagueLogo: m.league_logo || '',
+      matchTime: m.match_time,
+      homeScore: m.homeTeamScore ?? '', awayScore: m.awayTeamScore ?? '',
+      status: 'ended', manual: false,
+      endedDate: new Date().toISOString().slice(0,10),
+      visible: true, order: m.order ?? 9999, trending: m.trending ?? null
+    };
+    added++;
+    state.endedPersisted[k] = true;
+  }
+  if(added > 0){
+    try { await update(ref(db), updates); } catch(e){ console.error(e); }
+  }
+}
+
+/* ==================== الأخبار ==================== */
 const LIKE_ICONS = ['👍','❤️','🔥','⚽','😍','👏','💪','🎯'];
 const COMMENT_AVATARS = ['⚽','🔥','💚','🏆','⭐','🎯','👑','⚡'];
 
@@ -1494,90 +1719,57 @@ function hashStr(s){
 }
 
 function buildNewsPosts(){
-  // الأخبار القادمة من Firebase (news) — مع بيانات افتراضية إذا لم توجد
   const posts = [];
   Object.entries(state.fbNews || {}).forEach(([k, p]) => {
     if(!p || typeof p !== 'object') return;
     const id = k;
     const h = hashStr(id);
-    // ⭐ لايكات مختلفة لكل منشور
     const baseLikes = Number(p.likes) || (100 + (h % 4800));
     const likeIcon = LIKE_ICONS[h % LIKE_ICONS.length];
     const shares = 20 + (h % 900);
     const commentsCount = Array.isArray(p.comments) ? p.comments.length : (10 + (h % 380));
     posts.push({
-      id,
-      author: p.author || 'KORA LIVE PRO',
-      avatar: p.avatar || '',
+      id, author: p.author || 'KORA LIVE PRO', avatar: p.avatar || '',
       time: p.time || p.createdAt || 'الآن',
-      text: p.text || p.content || '',
-      image: p.image || '',
-      likeIcon,
-      baseLikes,
-      shares,
-      commentsCount,
+      text: p.text || p.content || '', image: p.image || '',
+      likeIcon, baseLikes, shares, commentsCount,
       comments: Array.isArray(p.comments) ? p.comments : [],
       order: p.order ?? 9999
     });
   });
 
-  // إذا لم توجد منشورات في Firebase → منشورات احترافية افتراضية
   if(!posts.length){
     const defaults = [
       {
-        id: 'default-1',
-        author: 'KORA LIVE PRO',
-        time: 'منذ ساعتين',
-        text: '⚽ تغطية شاملة لمباريات اليوم!\n\nتابع أحدث النتائج والملخصات والمباريات المباشرة بجودة عالية عبر منصتنا.\n\n#كرة_القدم #مباريات_اليوم #بث_مباشر',
-        image: 'https://images.unsplash.com/photo-1551958219-acbc608c6377?w=1200&q=80',
-        comments: [
-          {author:'أحمد', text:'تغطية ممتازة! استمر يا وحش 🔥'},
-          {author:'محمد', text:'جودة البث رائعة بصراحة 👏'}
-        ]
+        id:'default-1', author:'KORA LIVE PRO', time:'منذ ساعتين',
+        text:'⚽ تغطية شاملة لمباريات اليوم!\n\nتابع أحدث النتائج والملخصات والمباريات المباشرة بجودة عالية عبر منصتنا.\n\n#كرة_القدم #مباريات_اليوم #بث_مباشر',
+        image:'https://images.unsplash.com/photo-1551958219-acbc608c6377?w=1200&q=80',
+        comments:[{author:'أحمد', text:'تغطية ممتازة! استمر يا وحش 🔥'},{author:'محمد', text:'جودة البث رائعة بصراحة 👏'}]
       },
       {
-        id: 'default-2',
-        author: 'KORA LIVE PRO',
-        time: 'منذ 5 ساعات',
-        text: '🏆 أبرز مواجهات الأسبوع!\n\nمباريات قوية ومثيرة تنتظركم، تأكد من متابعتها مباشرة على KORA LIVE PRO.\n\n#الدوري #مباريات #كرة',
-        image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80',
-        comments: [
-          {author:'يوسف', text:'متحمس للمباريات دي جدا ⚽'},
-          {author:'عمر', text:'شكراً على التغطية الممتازة ❤️'},
-          {author:'خالد', text:'أفضل منصة لمتابعة الكورة 💪'}
-        ]
+        id:'default-2', author:'KORA LIVE PRO', time:'منذ 5 ساعات',
+        text:'🏆 أبرز مواجهات الأسبوع!\n\nمباريات قوية ومثيرة تنتظركم، تأكد من متابعتها مباشرة على KORA LIVE PRO.\n\n#الدوري #مباريات #كرة',
+        image:'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80',
+        comments:[{author:'يوسف', text:'متحمس للمباريات دي جدا ⚽'},{author:'عمر', text:'شكراً على التغطية الممتازة ❤️'},{author:'خالد', text:'أفضل منصة لمتابعة الكورة 💪'}]
       },
       {
-        id: 'default-3',
-        author: 'KORA LIVE PRO',
-        time: 'منذ 8 ساعات',
-        text: '📊 ملخص نتائج الأمس!\n\nنتائج مثيرة ومفاجآت قوية، شاهد الملخصات والنتائج الكاملة عبر المنصة.\n\n#نتائج #ملخصات #كرة_القدم',
-        image: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1200&q=80',
-        comments: [
-          {author:'سامي', text:'نتائج رائعة بصراحة 😍'},
-          {author:'كريم', text:'استمر في هذا العمل الرائع 🎯'}
-        ]
+        id:'default-3', author:'KORA LIVE PRO', time:'منذ 8 ساعات',
+        text:'📊 ملخص نتائج الأمس!\n\nنتائج مثيرة ومفاجآت قوية، شاهد الملخصات والنتائج الكاملة عبر المنصة.\n\n#نتائج #ملخصات #كرة_القدم',
+        image:'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1200&q=80',
+        comments:[{author:'سامي', text:'نتائج رائعة بصراحة 😍'},{author:'كريم', text:'استمر في هذا العمل الرائع 🎯'}]
       }
     ];
     defaults.forEach(d => {
       const h = hashStr(d.id);
       posts.push({
-        id: d.id,
-        author: d.author,
-        avatar: '',
-        time: d.time,
-        text: d.text,
-        image: d.image,
+        id: d.id, author: d.author, avatar: '', time: d.time,
+        text: d.text, image: d.image,
         likeIcon: LIKE_ICONS[h % LIKE_ICONS.length],
-        baseLikes: 1500 + (h % 3800),
-        shares: 120 + (h % 800),
-        commentsCount: d.comments.length,
-        comments: d.comments,
-        order: 9999
+        baseLikes: 1500 + (h % 3800), shares: 120 + (h % 800),
+        commentsCount: d.comments.length, comments: d.comments, order: 9999
       });
     });
   }
-
   posts.sort((a,b) => (a.order ?? 9999) - (b.order ?? 9999));
   state.newsPosts = posts;
 }
@@ -1586,17 +1778,11 @@ function renderNews(){
   const section = $('newsSection');
   const feed = $('newsFeed');
   const countEl = $('newsCount');
-
-  if(!state.newsPosts.length){
-    section.style.display = 'none';
-    return;
-  }
+  if(!state.newsPosts.length){ section.style.display = 'none'; return; }
   section.style.display = 'block';
   countEl.textContent = state.newsPosts.length;
 
   feed.innerHTML = state.newsPosts.map((p, idx) => {
-    const h = hashStr(p.id);
-    const liked = false;
     const commentsHTML = p.comments.map(c => {
       const ah = hashStr((c.author||'') + (c.text||''));
       return `
@@ -1620,10 +1806,8 @@ function renderNews(){
             <div class="post-time">${escapeHtml(p.time)}</div>
           </div>
         </div>
-
         ${p.text ? `<div class="post-body"><div class="post-text">${escapeHtml(p.text)}</div></div>` : ''}
         ${p.image ? `<img class="post-image" src="${escapeHtml(p.image)}" alt="" onerror="this.style.display='none'">` : ''}
-
         <div class="post-stats">
           <div class="reacts">
             <span class="ico">${p.likeIcon}</span>
@@ -1633,17 +1817,11 @@ function renderNews(){
             <span class="comments-count">${p.commentsCount}</span> تعليق • <span>${p.shares}</span> مشاركة
           </div>
         </div>
-
         <div class="post-actions">
-          <button class="post-action like-btn" data-post-id="${escapeHtml(p.id)}">
-            <span class="heart">${p.likeIcon}</span> أعجبني
-          </button>
-          <button class="post-action comment-toggle" data-post-id="${escapeHtml(p.id)}">
-            💬 تعليق
-          </button>
+          <button class="post-action like-btn" data-post-id="${escapeHtml(p.id)}"><span class="heart">${p.likeIcon}</span> أعجبني</button>
+          <button class="post-action comment-toggle" data-post-id="${escapeHtml(p.id)}">💬 تعليق</button>
           <button class="post-action share-btn">↗ مشاركة</button>
         </div>
-
         <div class="comments-box" data-comments-for="${escapeHtml(p.id)}">
           <div class="comments-list">${commentsHTML}</div>
           <div class="comment-input-row">
@@ -1654,20 +1832,14 @@ function renderNews(){
       </article>`;
   }).join('');
 
-  // ربط الأحداث
   feed.querySelectorAll('.like-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const pid = btn.dataset.postId;
       const post = state.newsPosts.find(x => x.id === pid);
       if(!post) return;
       const countEl = btn.closest('.post').querySelector('.like-count');
-      if(btn.classList.contains('liked')){
-        btn.classList.remove('liked');
-        post.baseLikes--;
-      } else {
-        btn.classList.add('liked');
-        post.baseLikes++;
-      }
+      if(btn.classList.contains('liked')){ btn.classList.remove('liked'); post.baseLikes--; }
+      else { btn.classList.add('liked'); post.baseLikes++; }
       if(countEl) countEl.textContent = post.baseLikes.toLocaleString('en-US');
     });
   });
@@ -1688,7 +1860,6 @@ function renderNews(){
       if(!input || !box) return;
       const text = input.value.trim();
       if(!text) return;
-
       const post = state.newsPosts.find(x => x.id === pid);
       const commentEl = document.createElement('div');
       commentEl.className = 'comment';
@@ -1701,7 +1872,6 @@ function renderNews(){
         </div>`;
       box.querySelector('.comments-list').appendChild(commentEl);
       input.value = '';
-
       if(post){
         post.commentsCount++;
         const cEl = box.closest('.post').querySelector('.comments-count');
@@ -1727,36 +1897,6 @@ function renderNews(){
   });
 }
 
-/* ==================== حفظ المنتهيات ==================== */
-async function persistEndedMatches(){
-  const ended = state.allMatches.filter(isEnded);
-  if(!ended.length) return;
-  const updates = {};
-  let added = 0;
-
-  for(const m of ended){
-    const k = matchKey(m);
-    if(state.endedPersisted[k]) continue;
-    if(state.fbMatches[k]){ state.endedPersisted[k] = true; continue; }
-    updates[`matches/${k}`] = {
-      homeName: m.home_team_name, awayName: m.away_team_name,
-      homeLogo: m.home_team_logo || '', awayLogo: m.away_team_logo || '',
-      leagueName: m.league_name, leagueLogo: m.league_logo || '',
-      matchTime: m.match_time,
-      homeScore: m.homeTeamScore ?? '', awayScore: m.awayTeamScore ?? '',
-      status: 'ended', manual: false,
-      endedDate: new Date().toISOString().slice(0,10),
-      visible: true, order: m.order ?? 9999, trending: m.trending ?? null
-    };
-    added++;
-    state.endedPersisted[k] = true;
-  }
-
-  if(added > 0){
-    try { await update(ref(db), updates); } catch(e){ console.error(e); }
-  }
-}
-
 /* ==================== Events ==================== */
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
@@ -1764,22 +1904,13 @@ document.querySelectorAll('.tab').forEach(tab => {
     tab.classList.add('active');
     state.status = tab.dataset.status;
     state.page = 1;
-    showLoader();
+
+    // تحديث سريع من البيانات الحالية أولاً
+    applyFiltersAndRender();
+
+    // ثم جلب جديد
     fetchMatches();
   });
-});
-
-prevBtn.addEventListener('click', () => {
-  if(state.pagination && state.pagination.hasPrev){
-    state.page--; showLoader(); fetchMatches();
-    window.scrollTo({top:0, behavior:'smooth'});
-  }
-});
-nextBtn.addEventListener('click', () => {
-  if(state.pagination && state.pagination.hasNext){
-    state.page++; showLoader(); fetchMatches();
-    window.scrollTo({top:0, behavior:'smooth'});
-  }
 });
 
 $('backToHomeBtn').addEventListener('click', closeStreamPage);
@@ -1806,29 +1937,25 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-function showLoader(){
-  grid.innerHTML = `
-    <div class="loader-wrap">
-      <div class="loader"></div>
-      <div class="loader-text">جارٍ جلب المباريات...</div>
-    </div>`;
-}
-
 /* ==================== Auto Refresh ==================== */
 function startAutoRefresh(){
+  // تحديث كل 15 ثانية (سيرفرات + نتائج + أهداف جديدة)
   setInterval(async () => {
     if(document.hidden || document.body.classList.contains('stream-mode') || state.refreshing) return;
     state.refreshing = true;
-    try { await fetchMatches(); } finally { state.refreshing = false; }
-  }, 30 * 1000);
+    try {
+      await fetchMatches();
+      if(state.currentMatch) refreshServersPanel();
+    } finally { state.refreshing = false; }
+  }, 15 * 1000);
 
   setInterval(() => {
     if(!document.hidden) fetchMatchoraServers().catch(()=>{});
-  }, 60 * 1000);
+  }, 45 * 1000);
 
   setInterval(() => {
     if(!document.hidden) persistEndedMatches().catch(()=>{});
-  }, 5 * 60 * 1000);
+  }, 3 * 60 * 1000);
 }
 
 /* ==================== Init ==================== */
