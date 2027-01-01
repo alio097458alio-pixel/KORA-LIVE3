@@ -778,15 +778,12 @@ const state = {
   newsPosts      : [],
   countdownTimers: [],
   fbMatchIndex   : new Map(),
-  /* ⭐ تتبع حالة البث */
   streamActive   : false,
   streamEnded    : false,
   streamWatchdog : null,
   streamLoadTime : 0,
-  /* ⭐ تتبع الأخطاء */
   failedServers  : new Set(),
   currentServerIdx: 0,
-  /* ⭐⭐ تتبع انتهاء المباراة (من الدمن) */
   endedFromAdmin : new Set()
 };
 
@@ -863,39 +860,31 @@ function isFootballMatch(m){
   return false;
 }
 
-/* ⭐⭐⭐ الذكاء الاصطناعي للتصحيح — يعتمد أولاً على API */
+/* ⭐⭐⭐ الذكاء الاصطناعي للتصحيح */
 function smartCorrection(m){
   const now = Math.floor(Date.now() / 1000);
   const matchTime = Number(m.match_time) || 0;
   const status = normalizeStatus(m.match_status || m.status);
   let correctedStatus = status;
 
-  /* ⭐ إذا الدمن قال "ended" → احترمه */
   if(m._adminEnded === true){
     return { correctedStatus: 'ended', isSoon: false, isLiveLikeSoon: false };
   }
 
-  /* 1) "قادمة" + بدأت فعلاً (منذ 5+ دقائق) → "مباشر" */
   if(status === 'vs' && matchTime > 0 && matchTime <= now - 300){
     correctedStatus = 'live';
   }
-
-  /* 2) "مباشر" + الوقت قديم (> 110 دقيقة = 1h50m) → "منتهية" */
   if(status === 'live' && matchTime > 0 && (now - matchTime) > 110 * 60){
     correctedStatus = 'ended';
   }
-
-  /* 3) "منتهية" + الوقت مستقبلي (>10 دقائق) → "قادمة" */
   if(status === 'ended' && matchTime > now + 600){
     correctedStatus = 'vs';
   }
 
-  /* 4) "قادمة" + متبقي ≤ 10 دقائق → "يبدأ قريباً" */
   const isSoon = correctedStatus === 'vs' && matchTime > 0
                  && (matchTime - now) <= 600 && (matchTime - now) > 0;
-  const isLiveLikeSoon = isSoon;
 
-  return { correctedStatus, isSoon, isLiveLikeSoon };
+  return { correctedStatus, isSoon, isLiveLikeSoon: isSoon };
 }
 
 function statusLabel(s){
@@ -929,7 +918,7 @@ function normalizeTeamKey(s){
     .trim();
 }
 
-/* ==================== فهرس المطابقة الذكية ==================== */
+/* ==================== فهرس المطابقة ==================== */
 function buildFbIndex(){
   const idx = new Map();
   Object.entries(state.fbMatches || {}).forEach(([k, fb]) => {
@@ -1073,7 +1062,6 @@ function mergeStoredMatches(){
       if(!existing.home_team_logo && am.home_team_logo) existing.home_team_logo = am.home_team_logo;
       if(!existing.away_team_logo && am.away_team_logo) existing.away_team_logo = am.away_team_logo;
 
-      /* ⭐⭐⭐ API يُصحّح الوقت والحالة */
       const apiTime = Number(am.match_time) || 0;
       const fbTime = Number(existing.match_time) || 0;
       if(apiTime > 0 && Math.abs(apiTime - fbTime) > 300){
@@ -1108,7 +1096,7 @@ function mergeStoredMatches(){
     mergedMap.set(apiKey, rawMatch);
   });
 
-  /* 3) تعديلات Firebase النهائية */
+  /* 3) تطبيق تعديلات Firebase النهائية */
   const merged = [];
   mergedMap.forEach((m, k) => {
     const fbKey = m._fbKey || k;
@@ -1156,7 +1144,6 @@ function mergeStoredMatches(){
     m._fbKey = fbKey;
     m._fbServers = state.fbServers[fbKey] || null;
 
-    /* ⭐⭐⭐ دمج سيرفرات Matchora (إن وجدت) */
     const moKey = findMatchingKey(m.home_team_name, m.away_team_name);
     if(moKey && state.matchoraCache[moKey]){
       m._matchoraServers = state.matchoraCache[moKey];
@@ -1164,7 +1151,6 @@ function mergeStoredMatches(){
       m._matchoraServers = m._matchoraServers || [];
     }
 
-    /* ⭐⭐⭐ إعادة حساب الحالة (مع احترام _adminEnded) */
     const corr = smartCorrection(m);
     m._isSoon = corr.isSoon;
     m._isLiveLikeSoon = corr.isLiveLikeSoon;
@@ -1451,12 +1437,11 @@ function renderMatches(){
   } else if(status === 'ended'){
     groups = [{ title:'✓ المباريات المنتهية', cls:'', items: state.matches }];
   } else if(status === 'vs'){
-    /* ⭐⭐⭐ اليوم: المباشر فوق (أحمر) + لم تبدأ بعد تحت (أزرق) */
-    const liveToday = state.matches.filter(m => (effectiveStatus(m) === 'live' || m._isLiveLikeSoon) && !m._isLiveLikeSoon);
+    const liveToday = state.matches.filter(m => effectiveStatus(m) === 'live' && !m._isLiveLikeSoon);
     const soonToday = state.matches.filter(m => m._isLiveLikeSoon);
     const upcomingToday = state.matches.filter(m => effectiveStatus(m) === 'vs' && !m._isLiveLikeSoon).sort((a,b)=> (a.match_time||0) - (b.match_time||0));
     const endedToday = state.matches.filter(m => effectiveStatus(m) === 'ended').sort((a,b)=> (b.match_time||0) - (a.match_time||0));
-    
+
     if(liveToday.length) groups.push({ title:'🔴 مباشر الآن', cls:'is-live', items: liveToday });
     if(soonToday.length) groups.push({ title:'🔥 يبدأ قريباً', cls:'is-soon', items: soonToday });
     if(upcomingToday.length) groups.push({ title:'⏰ مباريات اليوم — لم تبدأ بعد', cls:'is-soon', items: upcomingToday });
@@ -1526,10 +1511,9 @@ function buildCard(m, groupIdx, i){
   const awayName = window.translateTeam(m.away_team_name) || 'الفريق الضيف';
   const leagueName = window.translateLeague(m.league_name) || 'دوري';
 
-  /* ⭐⭐⭐ شريط الحالة في المنتصف */
+  /* ⭐⭐⭐ شريط الحالة */
   let centerHTML;
   if(isSoon){
-    /* ⭐ "يبدأ قريباً" — في قسم المباشر */
     const ts = Number(m.match_time) * 1000;
     centerHTML = `
       <div class="big-time">
@@ -1552,7 +1536,7 @@ function buildCard(m, groupIdx, i){
         <span class="num">${escapeHtml(awayScore === '' ? '-' : awayScore)}</span>
       </div>`;
   } else if(upcoming){
-    /* ⭐ "لم تبدأ بعد" — أزرق */
+    /* ⭐⭐⭐ القادمة: أزرق (ليس أحمر) */
     const ts = Number(m.match_time) * 1000;
     centerHTML = `
       <div class="big-time">
@@ -1562,7 +1546,6 @@ function buildCard(m, groupIdx, i){
       <div class="countdown" data-cd-target="${ts}"></div>
       <div class="vs-label" style="margin-top:6px">VS</div>`;
   } else {
-    /* منتهية */
     centerHTML = `
       <div class="score">
         <span class="num">${escapeHtml(homeScore === '' ? '-' : homeScore)}</span>
@@ -1575,14 +1558,13 @@ function buildCard(m, groupIdx, i){
       </div>`;
   }
 
-  /* ⭐⭐⭐ حالة البطاقة: أحمر للمباشر فقط، أزرق للقادمة */
+  /* ⭐⭐⭐ حالة البطاقة: أحمر للمباشر فقط */
   const cardClass = live ? 'live' : ended ? 'ended' : upcoming ? 'upcoming' : '';
   const trendingBadge = m.trending != null
     ? `<span class="trending-badge">🔥 #${m.trending}</span>`
     : '';
-  /* ⭐⭐⭐ التسمية: "مباشر" للمباشر، "لم تبدأ بعد" للقادمة */
   const endedLabel = ended ? 'منتهية' : (live ? 'مباشر' : (isSoon ? 'قريباً' : 'لم تبدأ بعد'));
-  const badgeCls = live ? 'live' : (isSoon ? 'upcoming' : st.cls);
+  const badgeCls = live ? 'live' : (isSoon ? 'upcoming' : (upcoming ? 'upcoming' : 'ended'));
 
   return `
     <div class="match-card ${cardClass}" data-match-key="${escapeHtml(key)}" style="animation-delay:${i*0.03}s">
@@ -1683,12 +1665,12 @@ function startCountdowns(){
   state.countdownTimers.push(statusCheck);
 }
 
-/* ⭐⭐⭐ getVisibleServers — تعمل بشكل صحيح */
+/* ⭐⭐⭐ getVisibleServers — تجمع كل السيرفرات المتاحة */
 function getVisibleServers(m){
   const list = [];
   const seenUrls = new Set();
 
-  /* 1) Firebase servers (الأساسي) */
+  /* 1) Firebase servers */
   const fbServers = m._fbServers || {};
   Object.entries(fbServers).forEach(([sid, s]) => {
     if(!s || !s.url) return;
@@ -1717,7 +1699,6 @@ function getVisibleServers(m){
     list.push({ ...s, _src: 'matchora', order: s.order ?? (2000 + idx) });
   });
 
-  /* ترتيب: isPrimary → featured → order */
   list.sort((a, b) => {
     if(a.isPrimary && !b.isPrimary) return -1;
     if(!a.isPrimary && b.isPrimary) return 1;
@@ -1804,7 +1785,6 @@ function openStreamPage(match){
     customHeader.innerHTML = '';
   }
 
-  /* ⭐⭐⭐ بدء التشغيل التلقائي */
   refreshServersPanel();
   document.body.classList.add('stream-mode');
   window.scrollTo({top: 0, behavior: 'smooth'});
@@ -1918,7 +1898,6 @@ function stopPlayer(){
   }
 }
 
-/* ⭐⭐⭐ كشف نوع السيرفر */
 function detectServerType(server){
   if(!server || !server.url) return 'unknown';
   const url = String(server.url).toLowerCase();
@@ -1941,26 +1920,21 @@ function detectServerType(server){
   return 'direct';
 }
 
-/* ⭐⭐⭐ إنهاء ذكي للبث */
 function isStreamLikelyEnded(match){
   if(!match) return false;
 
-  /* 1) الدمن قال "ended" */
   const fbKey = match._fbKey || matchKey(match);
   if(state.endedFromAdmin.has(fbKey)) return true;
 
-  /* 2) الحالة من API/Firebase */
   const es = effectiveStatus(match);
   if(es === 'ended') return true;
 
-  /* 3) الوقت: بدأت منذ أكثر من 110 دقيقة */
   const matchTime = Number(match.match_time) || 0;
   const now = Math.floor(Date.now() / 1000);
   if(matchTime > 0 && (now - matchTime) > 110 * 60){
     return true;
   }
 
-  /* 4) Watchdog */
   if(state.streamEnded) return true;
 
   return false;
@@ -2016,7 +1990,6 @@ function playServer(server, el){
   const serverType = detectServerType(server);
   const url = server.url;
 
-  /* 1) iframe / embed */
   if(serverType === 'embed'){
     video.style.display = 'none';
     const pc = $('playerContainer');
@@ -2042,7 +2015,6 @@ function playServer(server, el){
     return;
   }
 
-  /* 2) DRM */
   if(serverType === 'drm'){
     playerMsg.style.display = 'flex';
     playerMsg.innerHTML = `<div class="big">🔐</div>
@@ -2052,7 +2024,6 @@ function playServer(server, el){
     return;
   }
 
-  /* 3) Referer */
   if(serverType === 'referer'){
     playerMsg.style.display = 'flex';
     playerMsg.innerHTML = `<div class="big">🔗</div>
@@ -2062,7 +2033,6 @@ function playServer(server, el){
     return;
   }
 
-  /* 4) HLS / DASH / Direct */
   tryPlay(url, serverType);
 }
 
@@ -2075,14 +2045,12 @@ function startStreamWatchdog(){
   state.streamWatchdog = setInterval(() => {
     if(!state.currentMatch || state.streamEnded) return;
 
-    /* 1) الدمن قال "ended" */
     const fbKey = state.currentMatch._fbKey || matchKey(state.currentMatch);
     if(state.endedFromAdmin.has(fbKey)){
       onStreamEnded();
       return;
     }
 
-    /* 2) الوقت > 110 دقيقة */
     const matchTime = Number(state.currentMatch.match_time) || 0;
     const now = Math.floor(Date.now() / 1000);
     if(matchTime > 0 && (now - matchTime) > 110 * 60){
@@ -2090,13 +2058,11 @@ function startStreamWatchdog(){
       return;
     }
 
-    /* 3) الحالة من API "ended" */
     if(effectiveStatus(state.currentMatch) === 'ended'){
       onStreamEnded();
       return;
     }
 
-    /* 4) الفيديو متوقف 60 ثانية */
     if(video.style.display !== 'none'){
       if(video.paused && video.readyState >= 2 && video.currentTime === lastCheckTime){
         noActivityCount++;
